@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08 14:56",
+ "generated_at": "2026-12-08 20:35",
  "data_as_of": "2026-12-04",
  "meta": {
   "brand": "R Trading Research",
@@ -13,51 +13,51 @@
   "paper": true
  },
  "account": {
-  "equity_jpy": 10091799,
-  "balance_jpy": 10024335,
-  "realized_jpy": 24335,
+  "equity_jpy": 10102135,
+  "balance_jpy": 10034671,
+  "realized_jpy": 34671,
   "unrealized_jpy": 67464,
-  "total_return_pct": 0.92,
-  "realized_return_pct": 0.24,
-  "month_return_pct": 1.11,
-  "year_return_pct": 0.92
+  "total_return_pct": 1.02,
+  "realized_return_pct": 0.35,
+  "month_return_pct": 0.96,
+  "year_return_pct": 1.02
  },
  "stats": {
-  "count": 1,
-  "wins": 0,
+  "count": 2,
+  "wins": 1,
   "losses": 1,
   "breakeven": 0,
-  "win_rate_pct": 0.0,
-  "net_jpy": -19323,
-  "gross_profit_jpy": 0,
+  "win_rate_pct": 50.0,
+  "net_jpy": -8987,
+  "gross_profit_jpy": 10336,
   "gross_loss_jpy": 19323,
-  "avg_win_jpy": null,
+  "avg_win_jpy": 10336,
   "avg_loss_jpy": 19323,
-  "payoff": null,
-  "avg_r": -0.386,
-  "expectancy_r": -0.386,
-  "profit_factor": 0.0,
-  "cum_r": -0.39,
-  "best_r": -0.39,
+  "payoff": 0.53,
+  "avg_r": -0.09,
+  "expectancy_r": -0.09,
+  "profit_factor": 0.53,
+  "cum_r": -0.18,
+  "best_r": 0.21,
   "worst_r": -0.39,
-  "max_win_streak": 0,
+  "max_win_streak": 1,
   "max_lose_streak": 1
  },
  "risk": {
-  "max_dd_pct": -0.1932255954964046,
-  "max_dd_jpy": -19323,
+  "max_dd_pct": -0.21844422129131402,
+  "max_dd_jpy": -21844,
   "max_dd_balance_pct": -0.1932299999999998,
   "current_dd_pct": 0.0,
-  "dd_recovery_days": 33,
+  "dd_recovery_days": 20,
   "dd_unrecovered": false,
-  "recovery_factor": 4.75,
+  "recovery_factor": 4.68,
   "open_risk_jpy": 58935,
-  "avg_holding_days": 3.0,
-  "sortino": 15.07
+  "avg_holding_days": 10.0,
+  "sortino": 10.79
  },
  "counts": {
-  "ideas": 3,
-  "completed": 1,
+  "ideas": 4,
+  "completed": 2,
   "open": 2
  },
  "trades": [
@@ -105,6 +105,55 @@
   },
   {
    "trade_id": "T-002",
+   "symbol": "GC=F",
+   "display": "XAUUSD",
+   "name": "Gold CFD",
+   "asset_class": "commodity",
+   "direction": "short",
+   "timeframe": "日足",
+   "pattern_type": "second_breakout",
+   "entry_date": "2026-11-16",
+   "entry_price": 3853.0,
+   "initial_sl": 4074.699951171875,
+   "risk_jpy": 50000,
+   "target": null,
+   "boundary": null,
+   "qty_initial": 1.4115036104900298,
+   "segments": [
+    {
+     "exit_date": "2026-11-18",
+     "exit_price": 3814.47,
+     "qty": 0.7057518052450149,
+     "reason": "take_profit_half",
+     "pnl_jpy": 4337.331131165267
+    },
+    {
+     "exit_date": "2026-12-03",
+     "exit_price": 3800.0680711639316,
+     "qty": 0.7057518052450149,
+     "reason": "stop",
+     "pnl_jpy": 5998.681035332125
+    }
+   ],
+   "status": "completed",
+   "version": "1.0",
+   "realized_jpy": 10336,
+   "realized_r": 0.207,
+   "tp_done": true,
+   "exit_date": "2026-12-03",
+   "exit_price": 3800.0680711639316,
+   "exit_reason": "stop",
+   "unrealized_jpy": 0,
+   "last_close": null,
+   "current_sl": null,
+   "holding_days": 17,
+   "mfe_r": 1.93,
+   "mae_r": 0.23,
+   "breakout_type": "セカンド・ブレイクアウト",
+   "breakout_type_provisional": false
+  },
+  {
+   "trade_id": "T-003",
    "symbol": "USDCHF=X",
    "display": "USDCHF=X",
    "name": "USDCHF=X",
@@ -146,7 +195,7 @@
    "breakout_type_provisional": true
   },
   {
-   "trade_id": "T-003",
+   "trade_id": "T-004",
    "symbol": "USDJPY=X",
    "display": "USDJPY=X",
    "name": "USDJPY=X",
@@ -267,99 +316,99 @@
   },
   {
    "date": "2026-11-17",
-   "equity_jpy": 9980677.44045036,
+   "equity_jpy": 9978155.577870868,
    "balance_jpy": 9980677,
-   "dd_pct": -0.19,
+   "dd_pct": -0.22,
    "dd_balance_pct": -0.19
   },
   {
    "date": "2026-11-18",
-   "equity_jpy": 9980677.44045036,
-   "balance_jpy": 9980677,
-   "dd_pct": -0.19,
-   "dd_balance_pct": -0.19
+   "equity_jpy": 9997521.335615782,
+   "balance_jpy": 9985015,
+   "dd_pct": -0.02,
+   "dd_balance_pct": -0.15
   },
   {
    "date": "2026-11-19",
-   "equity_jpy": 9980677.44045036,
-   "balance_jpy": 9980677,
-   "dd_pct": -0.19,
-   "dd_balance_pct": -0.19
+   "equity_jpy": 10003855.745460924,
+   "balance_jpy": 9985015,
+   "dd_pct": 0.0,
+   "dd_balance_pct": -0.15
   },
   {
    "date": "2026-11-20",
-   "equity_jpy": 9980677.44045036,
-   "balance_jpy": 9980677,
-   "dd_pct": -0.19,
-   "dd_balance_pct": -0.19
+   "equity_jpy": 10023066.861565158,
+   "balance_jpy": 9985015,
+   "dd_pct": 0.0,
+   "dd_balance_pct": -0.15
   },
   {
    "date": "2026-11-23",
-   "equity_jpy": 9980677.44045036,
-   "balance_jpy": 9980677,
-   "dd_pct": -0.19,
-   "dd_balance_pct": -0.19
+   "equity_jpy": 10007627.415876618,
+   "balance_jpy": 9985015,
+   "dd_pct": -0.15,
+   "dd_balance_pct": -0.15
   },
   {
    "date": "2026-11-24",
-   "equity_jpy": 9980677.44045036,
-   "balance_jpy": 9980677,
-   "dd_pct": -0.19,
-   "dd_balance_pct": -0.19
+   "equity_jpy": 10017682.283822067,
+   "balance_jpy": 9985015,
+   "dd_pct": -0.05,
+   "dd_balance_pct": -0.15
   },
   {
    "date": "2026-11-25",
-   "equity_jpy": 9980677.44045036,
-   "balance_jpy": 9980677,
-   "dd_pct": -0.19,
-   "dd_balance_pct": -0.19
+   "equity_jpy": 10020667.8682566,
+   "balance_jpy": 9985015,
+   "dd_pct": -0.02,
+   "dd_balance_pct": -0.15
   },
   {
    "date": "2026-11-26",
-   "equity_jpy": 9980677.44045036,
-   "balance_jpy": 9980677,
-   "dd_pct": -0.19,
-   "dd_balance_pct": -0.19
+   "equity_jpy": 10020657.34728386,
+   "balance_jpy": 9985015,
+   "dd_pct": -0.02,
+   "dd_balance_pct": -0.15
   },
   {
    "date": "2026-11-27",
-   "equity_jpy": 9980677.44045036,
-   "balance_jpy": 9980677,
-   "dd_pct": -0.19,
-   "dd_balance_pct": -0.19
+   "equity_jpy": 10009003.664378522,
+   "balance_jpy": 9985015,
+   "dd_pct": -0.14,
+   "dd_balance_pct": -0.15
   },
   {
    "date": "2026-11-30",
-   "equity_jpy": 9980677.44045036,
-   "balance_jpy": 9980677,
-   "dd_pct": -0.19,
-   "dd_balance_pct": -0.19
+   "equity_jpy": 10006095.445518555,
+   "balance_jpy": 9985015,
+   "dd_pct": -0.17,
+   "dd_balance_pct": -0.15
   },
   {
    "date": "2026-12-01",
-   "equity_jpy": 9980677.44045036,
-   "balance_jpy": 9980677,
-   "dd_pct": -0.19,
-   "dd_balance_pct": -0.19
+   "equity_jpy": 10010393.863665875,
+   "balance_jpy": 9985015,
+   "dd_pct": -0.13,
+   "dd_balance_pct": -0.15
   },
   {
    "date": "2026-12-02",
-   "equity_jpy": 10053443.051627107,
-   "balance_jpy": 10024335,
+   "equity_jpy": 10077458.991730103,
+   "balance_jpy": 10028673,
    "dd_pct": 0.0,
    "dd_balance_pct": 0.0
   },
   {
    "date": "2026-12-03",
-   "equity_jpy": 10055171.860340957,
-   "balance_jpy": 10024335,
-   "dd_pct": 0.0,
+   "equity_jpy": 10065507.872507453,
+   "balance_jpy": 10034671,
+   "dd_pct": -0.12,
    "dd_balance_pct": 0.0
   },
   {
    "date": "2026-12-04",
-   "equity_jpy": 10091799.934772527,
-   "balance_jpy": 10024335,
+   "equity_jpy": 10102135.946939023,
+   "balance_jpy": 10034671,
    "dd_pct": 0.0,
    "dd_balance_pct": 0.0
   }
@@ -374,8 +423,16 @@
    "cum_r": -0.39
   },
   {
+   "date": "2026-11-18",
+   "cum_r": -0.3
+  },
+  {
    "date": "2026-12-02",
-   "cum_r": 0.49
+   "cum_r": 0.57
+  },
+  {
+   "date": "2026-12-03",
+   "cum_r": 0.69
   }
  ],
  "monthly": [
@@ -387,61 +444,61 @@
   },
   {
    "month": "2026-11",
-   "return_pct": -0.19,
-   "pnl_jpy": -19323,
-   "equity_jpy": 9980677.44045036
+   "return_pct": 0.06,
+   "pnl_jpy": 6095,
+   "equity_jpy": 10006095.445518555
   },
   {
    "month": "2026-12",
-   "return_pct": 1.11,
-   "pnl_jpy": 111122,
-   "equity_jpy": 10091799.934772527
+   "return_pct": 0.96,
+   "pnl_jpy": 96041,
+   "equity_jpy": 10102135.946939023
   }
  ],
  "breakdowns": {
   "by_direction": {
    "short": {
-    "count": 1,
-    "wins": 0,
+    "count": 2,
+    "wins": 1,
     "losses": 1,
     "breakeven": 0,
-    "win_rate_pct": 0.0,
-    "net_jpy": -19323,
-    "gross_profit_jpy": 0,
+    "win_rate_pct": 50.0,
+    "net_jpy": -8987,
+    "gross_profit_jpy": 10336,
     "gross_loss_jpy": 19323,
-    "avg_win_jpy": null,
+    "avg_win_jpy": 10336,
     "avg_loss_jpy": 19323,
-    "payoff": null,
-    "avg_r": -0.386,
-    "expectancy_r": -0.386,
-    "profit_factor": 0.0,
-    "cum_r": -0.39,
-    "best_r": -0.39,
+    "payoff": 0.53,
+    "avg_r": -0.09,
+    "expectancy_r": -0.09,
+    "profit_factor": 0.53,
+    "cum_r": -0.18,
+    "best_r": 0.21,
     "worst_r": -0.39,
-    "max_win_streak": 0,
+    "max_win_streak": 1,
     "max_lose_streak": 1
    }
   },
   "by_asset_class": {
    "commodity": {
-    "count": 1,
-    "wins": 0,
+    "count": 2,
+    "wins": 1,
     "losses": 1,
     "breakeven": 0,
-    "win_rate_pct": 0.0,
-    "net_jpy": -19323,
-    "gross_profit_jpy": 0,
+    "win_rate_pct": 50.0,
+    "net_jpy": -8987,
+    "gross_profit_jpy": 10336,
     "gross_loss_jpy": 19323,
-    "avg_win_jpy": null,
+    "avg_win_jpy": 10336,
     "avg_loss_jpy": 19323,
-    "payoff": null,
-    "avg_r": -0.386,
-    "expectancy_r": -0.386,
-    "profit_factor": 0.0,
-    "cum_r": -0.39,
-    "best_r": -0.39,
+    "payoff": 0.53,
+    "avg_r": -0.09,
+    "expectancy_r": -0.09,
+    "profit_factor": 0.53,
+    "cum_r": -0.18,
+    "best_r": 0.21,
     "worst_r": -0.39,
-    "max_win_streak": 0,
+    "max_win_streak": 1,
     "max_lose_streak": 1
    }
   },
@@ -466,9 +523,51 @@
     "worst_r": -0.39,
     "max_win_streak": 0,
     "max_lose_streak": 1
+   },
+   "second_breakout": {
+    "count": 1,
+    "wins": 1,
+    "losses": 0,
+    "breakeven": 0,
+    "win_rate_pct": 100.0,
+    "net_jpy": 10336,
+    "gross_profit_jpy": 10336,
+    "gross_loss_jpy": 0,
+    "avg_win_jpy": 10336,
+    "avg_loss_jpy": null,
+    "payoff": null,
+    "avg_r": 0.207,
+    "expectancy_r": 0.207,
+    "profit_factor": null,
+    "cum_r": 0.21,
+    "best_r": 0.21,
+    "worst_r": 0.21,
+    "max_win_streak": 1,
+    "max_lose_streak": 0
    }
   },
   "by_breakout_type": {
+   "セカンド・ブレイクアウト": {
+    "count": 1,
+    "wins": 1,
+    "losses": 0,
+    "breakeven": 0,
+    "win_rate_pct": 100.0,
+    "net_jpy": 10336,
+    "gross_profit_jpy": 10336,
+    "gross_loss_jpy": 0,
+    "avg_win_jpy": 10336,
+    "avg_loss_jpy": null,
+    "payoff": null,
+    "avg_r": 0.207,
+    "expectancy_r": 0.207,
+    "profit_factor": null,
+    "cum_r": 0.21,
+    "best_r": 0.21,
+    "worst_r": 0.21,
+    "max_win_streak": 1,
+    "max_lose_streak": 0
+   },
    "ブレイク失敗": {
     "count": 1,
     "wins": 0,
@@ -492,6 +591,27 @@
    }
   },
   "by_holding": {
+   "8〜30日": {
+    "count": 1,
+    "wins": 1,
+    "losses": 0,
+    "breakeven": 0,
+    "win_rate_pct": 100.0,
+    "net_jpy": 10336,
+    "gross_profit_jpy": 10336,
+    "gross_loss_jpy": 0,
+    "avg_win_jpy": 10336,
+    "avg_loss_jpy": null,
+    "payoff": null,
+    "avg_r": 0.207,
+    "expectancy_r": 0.207,
+    "profit_factor": null,
+    "cum_r": 0.21,
+    "best_r": 0.21,
+    "worst_r": 0.21,
+    "max_win_streak": 1,
+    "max_lose_streak": 0
+   },
    "〜7日": {
     "count": 1,
     "wins": 0,
@@ -540,136 +660,181 @@
    "entered": 3,
    "failure_rate_pct": 100.0,
    "avg_holding_days": 3.0
+  },
+  "second_breakout": {
+   "count": 1,
+   "wins": 1,
+   "losses": 0,
+   "breakeven": 0,
+   "win_rate_pct": 100.0,
+   "net_jpy": 10336,
+   "gross_profit_jpy": 10336,
+   "gross_loss_jpy": 0,
+   "avg_win_jpy": 10336,
+   "avg_loss_jpy": null,
+   "payoff": null,
+   "avg_r": 0.207,
+   "expectancy_r": 0.207,
+   "profit_factor": null,
+   "cum_r": 0.21,
+   "best_r": 0.21,
+   "worst_r": 0.21,
+   "max_win_streak": 1,
+   "max_lose_streak": 0,
+   "detected": 1,
+   "entered": 1,
+   "failure_rate_pct": 0.0,
+   "avg_holding_days": 17.0
   }
  },
  "concentration": {
-  "n_completed": 1,
+  "n_completed": 2,
+  "top10": {
+   "k": 1,
+   "pnl_jpy": 10336,
+   "share_of_gross_profit_pct": 100.0,
+   "share_of_net_profit_pct": -115.0,
+   "cum_pnl_excluding_jpy": -19323,
+   "trades": [
+    "T-002"
+   ]
+  },
+  "top20": {
+   "k": 1,
+   "pnl_jpy": 10336,
+   "share_of_gross_profit_pct": 100.0,
+   "share_of_net_profit_pct": -115.0,
+   "cum_pnl_excluding_jpy": -19323,
+   "trades": [
+    "T-002"
+   ]
+  },
   "partial_tp": {
-   "pnl_jpy": 43658,
-   "share_pct": 179.4
+   "pnl_jpy": 47995,
+   "share_pct": 138.4
   },
   "final_exit": {
-   "pnl_jpy": -19323,
-   "share_pct": -79.4
+   "pnl_jpy": -13324,
+   "share_pct": -38.4
   }
  },
  "periods": {
   "all": {
-   "count": 1,
-   "wins": 0,
+   "count": 2,
+   "wins": 1,
    "losses": 1,
    "breakeven": 0,
-   "win_rate_pct": 0.0,
-   "net_jpy": -19323,
-   "gross_profit_jpy": 0,
+   "win_rate_pct": 50.0,
+   "net_jpy": -8987,
+   "gross_profit_jpy": 10336,
    "gross_loss_jpy": 19323,
-   "avg_win_jpy": null,
+   "avg_win_jpy": 10336,
    "avg_loss_jpy": 19323,
-   "payoff": null,
-   "avg_r": -0.386,
-   "expectancy_r": -0.386,
-   "profit_factor": 0.0,
-   "cum_r": -0.39,
-   "best_r": -0.39,
+   "payoff": 0.53,
+   "avg_r": -0.09,
+   "expectancy_r": -0.09,
+   "profit_factor": 0.53,
+   "cum_r": -0.18,
+   "best_r": 0.21,
    "worst_r": -0.39,
-   "max_win_streak": 0,
+   "max_win_streak": 1,
    "max_lose_streak": 1,
-   "equity_return_pct": 0.92
+   "equity_return_pct": 1.02
   },
   "ytd": {
-   "count": 1,
-   "wins": 0,
+   "count": 2,
+   "wins": 1,
    "losses": 1,
    "breakeven": 0,
-   "win_rate_pct": 0.0,
-   "net_jpy": -19323,
-   "gross_profit_jpy": 0,
+   "win_rate_pct": 50.0,
+   "net_jpy": -8987,
+   "gross_profit_jpy": 10336,
    "gross_loss_jpy": 19323,
-   "avg_win_jpy": null,
+   "avg_win_jpy": 10336,
    "avg_loss_jpy": 19323,
-   "payoff": null,
-   "avg_r": -0.386,
-   "expectancy_r": -0.386,
-   "profit_factor": 0.0,
-   "cum_r": -0.39,
-   "best_r": -0.39,
+   "payoff": 0.53,
+   "avg_r": -0.09,
+   "expectancy_r": -0.09,
+   "profit_factor": 0.53,
+   "cum_r": -0.18,
+   "best_r": 0.21,
    "worst_r": -0.39,
-   "max_win_streak": 0,
+   "max_win_streak": 1,
    "max_lose_streak": 1,
-   "equity_return_pct": 0.92
+   "equity_return_pct": 1.02
   },
   "1y": {
-   "count": 1,
-   "wins": 0,
+   "count": 2,
+   "wins": 1,
    "losses": 1,
    "breakeven": 0,
-   "win_rate_pct": 0.0,
-   "net_jpy": -19323,
-   "gross_profit_jpy": 0,
+   "win_rate_pct": 50.0,
+   "net_jpy": -8987,
+   "gross_profit_jpy": 10336,
    "gross_loss_jpy": 19323,
-   "avg_win_jpy": null,
+   "avg_win_jpy": 10336,
    "avg_loss_jpy": 19323,
-   "payoff": null,
-   "avg_r": -0.386,
-   "expectancy_r": -0.386,
-   "profit_factor": 0.0,
-   "cum_r": -0.39,
-   "best_r": -0.39,
+   "payoff": 0.53,
+   "avg_r": -0.09,
+   "expectancy_r": -0.09,
+   "profit_factor": 0.53,
+   "cum_r": -0.18,
+   "best_r": 0.21,
    "worst_r": -0.39,
-   "max_win_streak": 0,
+   "max_win_streak": 1,
    "max_lose_streak": 1,
-   "equity_return_pct": 0.92
+   "equity_return_pct": 1.02
   },
   "3m": {
-   "count": 1,
-   "wins": 0,
+   "count": 2,
+   "wins": 1,
    "losses": 1,
    "breakeven": 0,
-   "win_rate_pct": 0.0,
-   "net_jpy": -19323,
-   "gross_profit_jpy": 0,
+   "win_rate_pct": 50.0,
+   "net_jpy": -8987,
+   "gross_profit_jpy": 10336,
    "gross_loss_jpy": 19323,
-   "avg_win_jpy": null,
+   "avg_win_jpy": 10336,
    "avg_loss_jpy": 19323,
-   "payoff": null,
-   "avg_r": -0.386,
-   "expectancy_r": -0.386,
-   "profit_factor": 0.0,
-   "cum_r": -0.39,
-   "best_r": -0.39,
+   "payoff": 0.53,
+   "avg_r": -0.09,
+   "expectancy_r": -0.09,
+   "profit_factor": 0.53,
+   "cum_r": -0.18,
+   "best_r": 0.21,
    "worst_r": -0.39,
-   "max_win_streak": 0,
+   "max_win_streak": 1,
    "max_lose_streak": 1,
-   "equity_return_pct": 0.92
+   "equity_return_pct": 1.02
   },
   "1m": {
-   "count": 0,
-   "wins": 0,
+   "count": 1,
+   "wins": 1,
    "losses": 0,
    "breakeven": 0,
-   "win_rate_pct": null,
-   "net_jpy": 0,
-   "gross_profit_jpy": 0,
+   "win_rate_pct": 100.0,
+   "net_jpy": 10336,
+   "gross_profit_jpy": 10336,
    "gross_loss_jpy": 0,
-   "avg_win_jpy": null,
+   "avg_win_jpy": 10336,
    "avg_loss_jpy": null,
    "payoff": null,
-   "avg_r": null,
-   "expectancy_r": null,
+   "avg_r": 0.207,
+   "expectancy_r": 0.207,
    "profit_factor": null,
-   "cum_r": 0.0,
-   "best_r": null,
-   "worst_r": null,
-   "max_win_streak": 0,
+   "cum_r": 0.21,
+   "best_r": 0.21,
+   "worst_r": 0.21,
+   "max_win_streak": 1,
    "max_lose_streak": 0,
-   "equity_return_pct": 1.11
+   "equity_return_pct": 1.22
   }
  },
  "sb": {
   "watch_started": 1,
-  "entries": 0,
-  "active_watch": 1,
-  "completed": 0,
+  "entries": 1,
+  "active_watch": 0,
+  "completed": 1,
   "open": 0
  }
 }
