@@ -1,8 +1,5 @@
-# ブレイクアウト・ストラテジー・フォワード・テスト
+# R Trading Research — Breakout Strategy Forward Test
 
-水平ラインブレイクアウト戦略のペーパートレードによるフォワードテストの公開ページです。
-実資金は使っていません。内容は毎営業日朝に自動更新されます。
-
-公開ページ: https://kscapital24-oss.github.io/
-
-<!-- 初回公開: 2026-12-08 -->
+Classical Chart Pattern Research & Forward Testing.
+Public paper-trading forward-test dashboard, auto-updated on weekdays.
+Site: https://kscapital24-oss.github.io/

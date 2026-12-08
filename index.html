@@ -1,135 +1,204 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ブレイクアウト・ストラテジー・フォワード・テスト</title>
+<title>R Trading Research — Breakout Strategy Forward Test</title>
 <style>
-* { box-sizing: border-box; }
-body { margin:0; background:#0a1120; color:#e6edf7; font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; }
-.wrap { max-width:880px; margin:0 auto; padding:20px 14px 40px; }
-h1 { font-size:20px; margin:4px 0 6px; }
-h2 { font-size:15px; margin:26px 0 10px; color:#cfe0f5; }
-.sub { color:#8fa3c0; font-size:12.5px; line-height:1.6; }
-.muted { color:#8fa3c0; font-size:11.5px; }
-.card { background:#101a30; border:1px solid #1e2a45; border-radius:12px; padding:14px; margin-top:12px; }
-.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; }
-.tile { background:#101a30; border:1px solid #1e2a45; border-radius:12px; padding:12px; }
-.tile span { display:block; color:#8fa3c0; font-size:11.5px; margin-bottom:5px; }
-.tile b { font-size:17px; }
-.pos { color:#4ade80; } .neg { color:#f87171; }
-table { width:100%; border-collapse:collapse; font-size:12.5px; }
-th,td { padding:7px 6px; border-bottom:1px solid #1e2a45; text-align:left; vertical-align:top; }
-th { color:#8fa3c0; font-weight:600; }
-.badge { background:#14532d; color:#4ade80; border-radius:6px; padding:1px 6px; font-size:10.5px; }
-.alloc { display:grid; grid-template-columns:64px 1fr 48px; align-items:center; gap:8px; margin:6px 0; font-size:12.5px; }
-.bar { background:#1e2a45; border-radius:5px; height:10px; } .bar div { background:#4ade80; height:10px; border-radius:5px; }
-ul.rules { color:#b9c8de; font-size:12.5px; line-height:1.75; padding-left:18px; }
-.foot { color:#66788f; font-size:11px; margin-top:28px; line-height:1.7; }
-svg { width:100%; height:auto; display:block; }
+*{box-sizing:border-box} body{margin:0;background:#0a0e17;color:#e8ecf3;
+font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;line-height:1.55}
+a{color:#c9a227} .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header{border-bottom:2px solid #c9a227;padding:18px 0 14px;margin-bottom:6px}
+.brand{font-size:30px;font-weight:700;letter-spacing:.04em;color:#f2f4f8}
+.brand b{color:#c9a227;font-weight:700}
+.sub{color:#aeb8c8;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:19px;margin:10px 0 2px;color:#f2f4f8}
+h2{font-size:17px;margin:30px 0 10px;padding-left:10px;border-left:4px solid #c9a227;color:#f2f4f8}
+h3{font-size:14px;margin:18px 0 6px;color:#c9a227}
+.meta{color:#8a94a6;font-size:12.5px} .meta b{color:#e8ecf3}
+.status{display:inline-block;padding:1px 9px;border-radius:9px;font-size:12px;background:#14352a;color:#7be0b8}
+.status.stale{background:#4a2320;color:#ff9d94}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin:10px 0}
+.tile{background:#121826;border:1px solid #232b3a;border-radius:10px;padding:10px 12px}
+.tile.wide{grid-column:span 2} .tl{color:#8a94a6;font-size:12px;cursor:help}
+.tv{font-size:19px;font-weight:700;margin-top:2px} .ts{color:#8a94a6;font-size:12px;margin-top:3px}
+.pos{color:#7be0b8} .neg{color:#ff9d94}
+.tw{overflow-x:auto;background:#121826;border:1px solid #232b3a;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:560px}
+th,td{padding:7px 9px;border-bottom:1px solid #232b3a;text-align:right;white-space:nowrap}
+th{color:#8a94a6;font-weight:600} td:first-child,th:first-child{text-align:left}
+table.heat td{text-align:center;font-size:12px;color:#0a0e17;font-weight:600}
+table.heat th{color:#8a94a6}
+.legend{display:flex;gap:16px;color:#8a94a6;font-size:12px;margin-top:4px;flex-wrap:wrap}
+.lg.gold{color:#c9a227} .lg.gray{color:#8a94a6}
+.note{color:#8a94a6;font-size:12.5px}
+.card{background:#121826;border:1px solid #232b3a;border-radius:10px;padding:12px 14px;margin:10px 0}
+.pbtns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.pbtns button{background:#1a2233;color:#e8ecf3;border:1px solid #2c3648;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:13px}
+.pbtns button.on{background:#c9a227;color:#0a0e17;border-color:#c9a227;font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.tools input,.tools select{background:#1a2233;color:#e8ecf3;border:1px solid #2c3648;border-radius:8px;padding:5px 9px;font-size:13px}
+.segs{white-space:normal;min-width:170px;text-align:left}
+footer{margin-top:36px;border-top:1px solid #232b3a;padding-top:14px;color:#8a94a6;font-size:12.5px}
+@media (max-width:640px){.brand{font-size:23px} .tv{font-size:16px} .tile.wide{grid-column:span 1}}
 </style></head><body><div class="wrap">
-<h1>ブレイクアウト・ストラテジー・フォワード・テスト</h1>
-<p class="sub">水平ラインブレイクアウト戦略のペーパートレードによるフォワードテストです。実資金は使っていません。<br>
-対象：為替（27ペア）・株価指数（NIKKEI／ダウ／S&amp;P500／NASDAQ／EU50／UK100）・商品CFD・暗号通貨。現物株は日々のスクリーニングのみで、本テストの対象外です。</p>
-<p class="muted">最終更新：2026/12/08 10:48（JST）／ データ基準日：2026-12-04（米国市場分は前営業日終値で評価）</p>
+<header>
+<div class="brand">R Trading <b>Research</b></div>
+<div class="sub">Classical Chart Pattern Research &amp; Forward Testing</div>
+<h1>ブレイクアウト・ストラテジー フォワードテスト</h1>
+<div class="meta">最終データ更新：<b>2026-12-08 11:02（JST）</b>／データ基準日：<b>2026-12-04</b>　
+<span class="status">データ更新ステータス：正常</span></div>
+<div class="meta" style="margin-top:6px">
+シミュレーション開始日（検証データ）：<b>2026-10-30</b>（ライブ運用は2026-12-07開始、過去分は同一ルールで再生）／
+一般公開開始日：<b>2026-12-08</b>／経過日数：<b>35日</b>／
+初期資金：<b>¥10,000,000</b>／戦略バージョン：<b>v1.0（2026-12-08適用）</b>／
+<b>ペーパートレード（仮想資金）</b></div>
+</header>
 
-<div class="tiles" style="margin-top:12px">
-<div class="tile"><span>評価額（元本 ¥10,000,000）</span><b>¥10,276,566</b><br><span class="pos">+2.8%</span></div>
-<div class="tile"><span>実現損益</span><b class="pos">+¥65,224</b></div>
-<div class="tile"><span>含み損益</span><b class="pos">+¥211,342</b></div>
-<div class="tile"><span>保有ポジション</span><b>3件</b></div>
-<div class="tile"><span>エントリー累計</span><b>13件</b></div>
-</div>
+<h2>口座サマリー</h2>
+<div class="grid"><div class="tile"><div class="tl" title="口座残高＋保有ポジションの含み損益（終値評価）">現在の評価額</div><div class="tv">¥10,276,565</div></div><div class="tile"><div class="tl" title="初期資金＋累積実現損益。含み損益を含まない">現在の口座残高</div><div class="tv">¥10,065,223</div></div><div class="tile"><div class="tl" title="全トレードアイデアの確定損益合計（部分利確分を含む）">累積実現損益</div><div class="tv">+¥65,223</div></div><div class="tile"><div class="tl" title="保有中ポジションの終値評価による含み損益">現在の含み損益</div><div class="tv">+¥211,342</div></div><div class="tile"><div class="tl" title="評価額÷初期資金−1">総合収益率</div><div class="tv">+2.77%</div></div><div class="tile"><div class="tl" title="累積実現損益÷初期資金">実現収益率</div><div class="tv">+0.65%</div></div><div class="tile"><div class="tl" title="当月初（前月末評価額）から最新データ日までの評価額変化率">月間収益率</div><div class="tv">+4.07%</div></div><div class="tile"><div class="tl" title="暦年ベース。2026年は検証開始（10/30）以来の値">年間収益率</div><div class="tv">+2.77%</div></div></div>
 
-<h2>KPI</h2>
-<div class="card"><h3 style="margin:2px 0 8px;font-size:13px">全トレード（保有中を含む時価評価）</h3>
-<div class="tiles">
-<div class="tile"><span>勝率</span><b>61.5%</b></div>
-<div class="tile"><span>平均RR</span><b>1.63</b></div>
-<div class="tile"><span>PF</span><b>2.61</b></div>
-<div class="tile"><span>期待値</span><b>+0.43R</b></div>
-<div class="tile"><span>純損益</span><b class="pos">+¥276,566</b></div>
-<div class="tile"><span>トレード数</span><b>13</b></div></div><p class="muted">保有中ポジションを含み損益で評価した全トレードの集計です。1R＝¥50,000（1トレードのリスク）。</p>
-<h3 style="margin:16px 0 8px;font-size:13px">完了トレードのみ</h3>
-<div class="tiles">
-<div class="tile"><span>勝率</span><b>16.7%</b></div>
-<div class="tile"><span>平均RR</span><b>0.30</b></div>
-<div class="tile"><span>PF</span><b>0.06</b></div>
-<div class="tile"><span>期待値</span><b>-0.536R</b></div>
-<div class="tile"><span>純損益</span><b class="neg">-¥160,945</b></div>
-<div class="tile"><span>トレード数</span><b>6</b></div>
-<div class="tile"><span>ソルティノレシオ</span><b>7.94</b></div>
-<div class="tile"><span>最大ドローダウン</span><b>-1.3%</b></div></div>
-<p class="muted">完了トレード（全決済済み）のみの集計です。保有中ポジションの含み益や、利確済みの半分ポジション分は含みません。</p></div>
+<h2>トレード統計（決済完了トレード・アイデア単位）</h2>
+<div class="pbtns" id="pbtns">
+<button data-p="all" class="on">全期間</button><button data-p="ytd">年初来</button>
+<button data-p="1y">直近1年</button><button data-p="3m">直近3ヶ月</button><button data-p="1m">直近1ヶ月</button>
+<span class="meta">期間内の決済完了トレードで再計算</span></div>
+<div class="grid" id="period-stats"></div>
+<div class="grid"><div class="tile"><div class="tl" title="エントリーしたトレードアイデアの総数。部分決済は数えない">累計トレードアイデア数</div><div class="tv">9件</div></div><div class="tile"><div class="tl" title="全量決済が完了したトレードアイデア数">決済完了トレード数</div><div class="tv">6件</div></div><div class="tile"><div class="tl" title="現在保有中のトレードアイデア数">保有中トレード数</div><div class="tv">3件</div></div><div class="tile"><div class="tl" title="完了トレードの実現損益がプラス／マイナス／ゼロの件数">勝ち / 負け / 建値</div><div class="tv">1 / 5 / 0</div></div><div class="tile"><div class="tl" title="勝ちトレード数÷決済完了トレード数">勝率</div><div class="tv">+16.7%</div></div><div class="tile"><div class="tl" title="勝ちトレードの実現損益の平均">平均利益</div><div class="tv">¥10,336</div></div><div class="tile"><div class="tl" title="負けトレードの実現損失の平均（絶対値）">平均損失</div><div class="tv">¥34,256</div></div><div class="tile"><div class="tl" title="平均利益÷平均損失">ペイオフレシオ</div><div class="tv">0.30</div></div><div class="tile"><div class="tl" title="完了トレードの実現Rの平均。1R＝エントリー時の初期リスク金額（固定）">平均実現R</div><div class="tv">-0.536</div></div><div class="tile"><div class="tl" title="1トレードあたりの期待値（R単位）">期待値</div><div class="tv">-0.536 R</div></div><div class="tile"><div class="tl" title="総利益÷総損失（完了トレード）">プロフィットファクター</div><div class="tv">0.06</div></div><div class="tile"><div class="tl" title="全実現セグメント（部分利確を含む）の損益÷1Rの累積">累積実現R</div><div class="tv">-3.22</div></div><div class="tile"><div class="tl" title="完了トレードの実現Rの最大値／最小値">最大獲得R / 最大損失R</div><div class="tv">0.21 / -1.01</div></div></div>
+<p class="note">統計の基本単位は「トレードアイデア」（1エントリー＝1件）です。部分利確（+1%で50%）は独立したトレードとして数えず、
+元のアイデアに紐づけて集計します。保有中トレードの部分利確による確定損益は累積実現損益に含みますが、勝敗統計には含みません。
+1Rは各トレードのエントリー時に設定された初期リスク金額（現在 ¥50,000 固定）であり、トレーリング等で事後に変わりません。</p>
 
-<h2>資産推移（含み損益込み）</h2>
-<div class="card">
-<svg viewBox="0 0 720 260">
-<polygon points="8,242 8.0,171.3 36.2,181.7 64.3,181.7 92.5,181.7 120.6,181.7 148.8,181.7 177.0,181.7 205.1,181.7 233.3,181.7 261.4,208.9 289.6,208.9 317.8,208.9 345.9,210.3 374.1,199.8 402.2,198.6 430.4,182.4 458.6,232.3 486.7,220.2 514.9,218.4 543.0,218.4 571.2,228.8 599.4,239.2 627.5,242.0 655.7,49.3 683.8,58.4 712.0,22.0 712,242" fill="rgba(74,222,128,0.12)"/>
-<polyline points="8.0,171.3 36.2,181.7 64.3,181.7 92.5,181.7 120.6,181.7 148.8,181.7 177.0,181.7 205.1,181.7 233.3,181.7 261.4,208.9 289.6,208.9 317.8,208.9 345.9,208.9 374.1,206.6 402.2,206.6 430.4,203.4 458.6,247.2 486.7,247.2 514.9,247.2 543.0,247.2 571.2,247.2 599.4,258.2 627.5,258.2 655.7,139.3 683.8,136.1 712.0,136.1" fill="none" stroke="#8fa3c0" stroke-width="1" stroke-dasharray="4 3"/>
-<polyline points="8.0,171.3 36.2,181.7 64.3,181.7 92.5,181.7 120.6,181.7 148.8,181.7 177.0,181.7 205.1,181.7 233.3,181.7 261.4,208.9 289.6,208.9 317.8,208.9 345.9,210.3 374.1,199.8 402.2,198.6 430.4,182.4 458.6,232.3 486.7,220.2 514.9,218.4 543.0,218.4 571.2,228.8 599.4,239.2 627.5,242.0 655.7,49.3 683.8,58.4 712.0,22.0" fill="none" stroke="#4ade80" stroke-width="1.8"/>
-</svg>
-<p class="muted">期間最高 ¥10,276,566（2026-12-04）／ 期間最低 ¥9,869,049（2026-12-01）／ 最大ドローダウン -1.3%　破線は元本＋実現損益です。</p></div>
+<h2>リスク指標</h2>
+<div class="grid"><div class="tile"><div class="tl" title="評価額ベース：ピークからボトムまでの最大下落率">最大ドローダウン（評価額）</div><div class="tv">-1.31%</div></div><div class="tile"><div class="tl" title="口座残高（実現ベース）での最大ドローダウン">最大ドローダウン（残高）</div><div class="tv">-1.61%</div></div><div class="tile"><div class="tl" title="評価額ベースの最大ドローダウン金額">最大DD額</div><div class="tv">¥-130,951</div></div><div class="tile"><div class="tl" title="直近ピークから現在の評価額までの下落率">現在のドローダウン</div><div class="tv">+0.00%</div></div><div class="tile"><div class="tl" title="ピークから回復（新高値）までに要した最長日数">最大DD回復期間</div><div class="tv">33日</div></div><div class="tile"><div class="tl" title="決済完了順の連続勝ち／負けの最大値">最大連勝 / 最大連敗</div><div class="tv">1 / 5</div></div><div class="tile"><div class="tl" title="保有中ポジションがすべて現在SLに到達した場合の損失見込み（現在価格基準）">現在の合計残存リスク</div><div class="tv">¥172,076</div></div><div class="tile"><div class="tl" title="純利益÷最大ドローダウン額">リカバリーファクター</div><div class="tv">2.11</div></div><div class="tile"><div class="tl" title="完了トレードの保有日数（暦日）の平均">平均ポジション保有期間</div><div class="tv">5.0日</div></div><div class="tile"><div class="tl" title="日次評価額リターンの下方偏差で割った年率換算値（無リスク金利0）">ソルティノレシオ</div><div class="tv">7.94</div></div></div>
 
-<h2>資産クラス別構成（想定元本ベース）</h2>
-<div class="card"><div class="alloc"><span>為替</span>
-<div class="bar"><div style="width:97.4%"></div></div><span>97.4%</span></div><div class="alloc"><span>商品</span>
-<div class="bar"><div style="width:2.6%"></div></div><span>2.6%</span></div></div>
+<h2>資産推移</h2>
+<div class="card"><svg viewBox="0 0 720 200" style="width:100%;height:auto" role="img"><path d="M8.0,61.1 L36.2,76.8 L64.3,76.8 L92.5,76.8 L120.6,76.8 L148.8,76.8 L177.0,76.8 L205.1,76.8 L233.3,76.8 L261.4,117.7 L289.6,117.7 L317.8,117.7 L345.9,117.7 L374.1,114.2 L402.2,114.2 L430.4,109.3 L458.6,175.5 L486.7,175.5 L514.9,175.5 L543.0,175.5 L571.2,175.5 L599.4,192.0 L627.5,192.0 L655.7,12.9 L683.8,8.0 L712.0,8.0" fill="none" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M8.0,132.9 L36.2,141.6 L64.3,141.6 L92.5,141.6 L120.6,141.6 L148.8,141.6 L177.0,141.6 L205.1,141.6 L233.3,141.6 L261.4,164.3 L289.6,164.3 L317.8,164.3 L345.9,165.5 L374.1,156.7 L402.2,155.7 L430.4,142.2 L458.6,183.9 L486.7,173.7 L514.9,172.2 L543.0,172.2 L571.2,181.0 L599.4,189.6 L627.5,192.0 L655.7,30.8 L683.8,38.5 L712.0,8.0" fill="none" stroke="#c9a227" stroke-width="2"/></svg><div class="legend"><span class="lg gold">― 評価額</span><span class="lg gray">- - 口座残高（実現ベース）</span><span class="lg">2026-10-30 〜 2026-12-04</span></div></div>
+<h3>累積実現Rの推移</h3>
+<div class="card"><svg viewBox="0 0 720 140" style="width:100%;height:auto" role="img"><path d="M8.0,43.7 L96.0,54.4 L184.0,81.8 L272.0,79.6 L360.0,76.3 L448.0,120.8 L536.0,132.0 L624.0,11.3 L712.0,8.0 L712.0,132 L8.0,132 Z" fill="#c9a227" opacity="0.13"/><line x1="0" x2="720" y1="44" y2="44" stroke="#3a4356" stroke-width="1"/><path d="M8.0,43.7 L96.0,54.4 L184.0,81.8 L272.0,79.6 L360.0,76.3 L448.0,120.8 L536.0,132.0 L624.0,11.3 L712.0,8.0" fill="none" stroke="#c9a227" stroke-width="2"/></svg></div>
+<h3>ドローダウン推移（評価額ベース）</h3>
+<div class="card"><svg viewBox="0 0 720 120" style="width:100%;height:auto" role="img"><path d="M8.0,8.0 L36.2,23.1 L64.3,23.1 L92.5,23.1 L120.6,23.1 L148.8,23.1 L177.0,23.1 L205.1,23.1 L233.3,23.1 L261.4,63.6 L289.6,63.6 L317.8,63.6 L345.9,65.2 L374.1,50.1 L402.2,48.5 L430.4,24.7 L458.6,97.7 L486.7,79.5 L514.9,77.1 L543.0,77.1 L571.2,92.9 L599.4,108.0 L627.5,112.0 L655.7,8.0 L683.8,21.5 L712.0,8.0 L712.0,112 L8.0,112 Z" fill="#c0392b" opacity="0.25"/><path d="M8.0,8.0 L36.2,23.1 L64.3,23.1 L92.5,23.1 L120.6,23.1 L148.8,23.1 L177.0,23.1 L205.1,23.1 L233.3,23.1 L261.4,63.6 L289.6,63.6 L317.8,63.6 L345.9,65.2 L374.1,50.1 L402.2,48.5 L430.4,24.7 L458.6,97.7 L486.7,79.5 L514.9,77.1 L543.0,77.1 L571.2,92.9 L599.4,108.0 L627.5,112.0 L655.7,8.0 L683.8,21.5 L712.0,8.0" fill="none" stroke="#e74c3c" stroke-width="1.5"/></svg></div>
+<h3>月別収益率</h3>
+<div class="card"><svg viewBox="0 0 720 122" style="width:100%;height:auto" role="img"><rect x="10" y="80" width="72" height="4" fill="#c9a227" rx="3"/><text x="46" y="112" fill="#8a94a6" font-size="12" text-anchor="middle">2026-10</text><text x="46" y="74" fill="#e8ecf3" font-size="12" text-anchor="middle">+0.00%</text><rect x="128" y="84" width="72" height="23" fill="#e74c3c" rx="3"/><text x="164" y="112" fill="#8a94a6" font-size="12" text-anchor="middle">2026-11</text><text x="164" y="123" fill="#e8ecf3" font-size="12" text-anchor="middle">-1.26%</text><rect x="246" y="10" width="72" height="74" fill="#c9a227" rx="3"/><text x="282" y="112" fill="#8a94a6" font-size="12" text-anchor="middle">2026-12</text><text x="282" y="4" fill="#e8ecf3" font-size="12" text-anchor="middle">+4.07%</text></svg><div class="tw"><table class="heat"><tbody><tr><th>2026年</th><td style="background:#232b3a">10月<br>+0.00%</td><td style="background:rgba(231,76,60,.4)">11月<br>-1.26%</td><td style="background:rgba(201,162,39,.75)">12月<br>+4.07%</td></tr></tbody></table></div></div>
+<h3>トレードごとの実現R分布（決済完了）</h3>
+<div class="card"><svg viewBox="0 0 720 160" style="width:100%;height:auto" role="img"><rect x="14" y="70" width="56" height="23" fill="#e74c3c" rx="3"><title>T-001 GC=F -0.39R</title></rect><text x="42" y="152" fill="#8a94a6" font-size="11" text-anchor="middle">T-001</text><rect x="114" y="70" width="56" height="60" fill="#e74c3c" rx="3"><title>T-002 COFFEE -1.01R</title></rect><text x="142" y="152" fill="#8a94a6" font-size="11" text-anchor="middle">T-002</text><rect x="214" y="58" width="56" height="12" fill="#c9a227" rx="3"><title>T-003 XAUUSD +0.21R</title></rect><text x="242" y="152" fill="#8a94a6" font-size="11" text-anchor="middle">T-003</text><rect x="314" y="70" width="56" height="59" fill="#e74c3c" rx="3"><title>T-005 NATGAS -0.99R</title></rect><text x="342" y="152" fill="#8a94a6" font-size="11" text-anchor="middle">T-005</text><rect x="414" y="70" width="56" height="38" fill="#e74c3c" rx="3"><title>T-006 ^IXIC -0.63R</title></rect><text x="442" y="152" fill="#8a94a6" font-size="11" text-anchor="middle">T-006</text><rect x="514" y="70" width="56" height="24" fill="#e74c3c" rx="3"><title>T-007 NATGAS -0.41R</title></rect><text x="542" y="152" fill="#8a94a6" font-size="11" text-anchor="middle">T-007</text><line x1="0" x2="720" y1="70" y2="70" stroke="#3a4356"/></svg></div>
 
-<h2>現在の保有ポジション</h2>
-<div class="card"><table><tr><th>銘柄</th><th>方向</th><th>エントリー</th><th>現在SL</th><th>直近終値</th><th>含み損益</th><th>利確</th></tr>
-<tr><td><b>USDJPY=X</b><br><span class="muted">為替</span></td>
-<td>ロング</td><td>2026-12-01<br>159.611</td><td>159.385</td>
-<td>160.935<br><span class="muted">2026-12-04</span></td>
-<td class="pos"><b>+¥146,462</b></td><td>50%利確済み</td></tr><tr><td><b>USDCHF=X</b><br><span class="muted">為替</span></td>
-<td>ロング</td><td>2026-12-01<br>0.84143</td><td>0.83661</td>
-<td>0.85286<br><span class="muted">2026-12-04</span></td>
-<td class="pos"><b>+¥58,974</b></td><td>50%利確済み</td></tr><tr><td><b>SOYOIL</b><br><span class="muted">商品</span></td>
-<td>ショート</td><td>2026-11-18<br>59.88</td><td>62.0108</td>
-<td>59.29<br><span class="muted">2026-12-04</span></td>
-<td class="pos"><b>+¥5,906</b></td><td>50%利確済み</td></tr></table></div>
+<h2>内訳分析（決済完了トレード）</h2>
+<h3>ロング・ショート別</h3><div class="tw"><table><thead><tr><th>区分</th><th>完了数</th><th>勝率</th><th>平均R</th><th>累積R</th><th>期待値(R)</th><th>PF</th><th>損益</th></tr></thead><tbody><tr><td>ロング</td><td>2</td><td>+0.0%</td><td>-0.70</td><td>-1.40</td><td>-0.701</td><td>0.00</td><td>¥-70,093</td></tr><tr><td>ショート</td><td>4</td><td>+25.0%</td><td>-0.45</td><td>-1.82</td><td>-0.454</td><td>0.10</td><td>¥-90,852</td></tr></tbody></table></div><h3>資産クラス別</h3><div class="tw"><table><thead><tr><th>区分</th><th>完了数</th><th>勝率</th><th>平均R</th><th>累積R</th><th>期待値(R)</th><th>PF</th><th>損益</th></tr></thead><tbody><tr><td>商品</td><td>5</td><td>+20.0%</td><td>-0.52</td><td>-2.59</td><td>-0.517</td><td>0.07</td><td>¥-129,404</td></tr><tr><td>株価指数</td><td>1</td><td>+0.0%</td><td>-0.63</td><td>-0.63</td><td>-0.631</td><td>0.00</td><td>¥-31,541</td></tr></tbody></table></div><h3>フォーメーション（パターン種別）別</h3><div class="tw"><table><thead><tr><th>区分</th><th>完了数</th><th>勝率</th><th>平均R</th><th>累積R</th><th>期待値(R)</th><th>PF</th><th>損益</th></tr></thead><tbody><tr><td>水平ブレイクアウト</td><td>4</td><td>+0.0%</td><td>-0.75</td><td>-3.02</td><td>-0.754</td><td>0.00</td><td>¥-150,945</td></tr><tr><td>セカンド・ブレイクアウト</td><td>2</td><td>+50.0%</td><td>-0.10</td><td>-0.20</td><td>-0.100</td><td>0.51</td><td>¥-10,000</td></tr></tbody></table></div><h3>ブレイクアウト種別</h3><div class="tw"><table><thead><tr><th>区分</th><th>完了数</th><th>勝率</th><th>平均R</th><th>累積R</th><th>期待値(R)</th><th>PF</th><th>損益</th></tr></thead><tbody><tr><td>セカンド・ブレイクアウト</td><td>2</td><td>+50.0%</td><td>-0.10</td><td>-0.20</td><td>-0.100</td><td>0.51</td><td>¥-10,000</td></tr><tr><td>ブレイク失敗</td><td>2</td><td>+0.0%</td><td>-0.51</td><td>-1.02</td><td>-0.508</td><td>0.00</td><td>¥-50,864</td></tr><tr><td>深いリテスト</td><td>2</td><td>+0.0%</td><td>-1.00</td><td>-2.00</td><td>-1.000</td><td>0.00</td><td>¥-100,081</td></tr></tbody></table></div><h3>保有期間別</h3><div class="tw"><table><thead><tr><th>区分</th><th>完了数</th><th>勝率</th><th>平均R</th><th>累積R</th><th>期待値(R)</th><th>PF</th><th>損益</th></tr></thead><tbody><tr><td>8〜30日</td><td>1</td><td>+100.0%</td><td>0.21</td><td>0.21</td><td>0.207</td><td>N/A</td><td>+¥10,336</td></tr><tr><td>〜7日</td><td>5</td><td>+0.0%</td><td>-0.69</td><td>-3.42</td><td>-0.685</td><td>0.00</td><td>¥-171,281</td></tr></tbody></table></div>
+<p class="note">少数サンプルから優位性を断定することはできません。各区分の完了件数を必ず併せてご確認ください。</p>
+
+<h2>フォーメーション別研究</h2>
+<div class="tw"><table><thead><tr><th>フォーメーション</th><th>検出件数</th><th>エントリー件数</th><th>決済完了数</th><th>勝率</th><th>平均獲得R</th><th>累積R</th><th>期待値(R)</th><th>PF</th><th>平均保有期間(日)</th><th>ブレイク失敗率</th></tr></thead><tbody><tr><td>水平ブレイクアウト</td><td>7</td><td>7</td><td>4</td><td>+0.0%</td><td>-0.75</td><td>-3.02</td><td>-0.754</td><td>0.00</td><td>2.5</td><td>+50.0%</td></tr><tr><td>セカンド・ブレイクアウト</td><td>2</td><td>2</td><td>2</td><td>+50.0%</td><td>-0.10</td><td>-0.20</td><td>-0.100</td><td>0.51</td><td>10.0</td><td>+0.0%</td></tr></tbody></table></div><p class="note">※ 現在のスキャナーは水平境界ブレイクとセカンド・ブレイクアウトを検出対象とし、ヘッド＆ショルダーズ／トライアングル／カップ＆ハンドル等の形状名は記録していないため、本表はパターン種別で集計しています。ブレイク失敗の定義：エントリー後3営業日以内に終値が境界の内側へ戻り、3日ルールで決済されたもの。</p>
+<h3>ブレイクアウト種別の定義</h3>
+<p class="note">ストレートブレイク：保有期間中に終値が境界の内側へ戻らなかったもの／リテスト：終値が境界の内側へ戻ったが初期SLに到達しなかったもの／
+深いリテスト：初期SL（ブレイク前のLast Full Day安値・高値）に到達して決済されたもの／ブレイク失敗：3日ルールで決済されたもの／
+セカンド・ブレイクアウト：失敗したブレイクの極値を再び終値で抜けて再エントリーしたもの。分類情報のない過去トレードは「未分類」としています。</p>
+
+<h2>利益の集中度分析</h2>
+<p class="note">対象：決済完了トレード 6件。上位トレードは実現損益の大きい順に選定。</p><div class="grid"><div class="tile wide"><div class="tl">利益上位10％（1件：T-003）の貢献</div><div class="tv">+¥10,336</div><div class="ts">総利益に対する貢献度：100.0%／純利益に対する貢献度：N/A（純利益がマイナスのため）／上位を除外した累積損益：¥-171,281</div></div></div><div class="grid"><div class="tile wide"><div class="tl">利益上位20％（2件：T-003）の貢献</div><div class="tv">+¥10,336</div><div class="ts">総利益に対する貢献度：100.0%／純利益に対する貢献度：N/A（純利益がマイナスのため）／上位を除外した累積損益：¥-171,281</div></div></div><p class="note">部分利確分（+1%到達時の50%利確）の実現損益：+¥230,506／残量決済分：¥-165,282。※ Core／Runnerは実取引における分割管理の名称であり、本ペーパーシミュレーションでは「部分利確分／残量決済分」として集計しています。大きな利益を獲得したトレードの特徴は、サンプルが蓄積した段階で別途研究レポートとして公開します。</p>
+
+<h2>保有中ポジション</h2>
+<div class="tw"><table><thead><tr><th>Trade ID</th><th>銘柄</th><th>名称</th><th>方向</th><th>エントリー日</th><th>エントリー価格</th><th>現在価格</th><th>現在SL</th><th>含み損益</th><th>部分利確</th></tr></thead><tbody><tr><td>T-004</td><td>SOYOIL</td><td>Soybean Oil CFD</td><td>ショート</td><td>2026-11-18</td><td>59.88</td><td>59.29</td><td>62.0108</td><td class="pos">+¥5,906</td><td>済</td></tr><tr><td>T-008</td><td>USDCHF=X</td><td>USDCHF=X</td><td>ロング</td><td>2026-12-01</td><td>0.8414</td><td>0.8529</td><td>0.8366</td><td class="pos">+¥58,974</td><td>済</td></tr><tr><td>T-009</td><td>USDJPY=X</td><td>USDJPY=X</td><td>ロング</td><td>2026-12-01</td><td>159.61</td><td>160.93</td><td>159.38</td><td class="pos">+¥146,462</td><td>済</td></tr></tbody></table></div>
 
 <h2>セカンド・ブレイクアウト</h2>
-<div class="card"><div class="tiles">
-<div class="tile"><span>再エントリー累計</span><b>0件</b></div>
-<div class="tile"><span>監視中</span><b>2件</b></div>
-<div class="tile"><span>SB損益（実現＋含み）</span><b class="">¥0</b></div></div>
-<p class="muted">最初のブレイクが失敗した後、ブレイク後の高値／安値を再び終値で抜けた場合に1回だけ再エントリーする仕組みです。</p></div>
+<div class="grid">
+<div class="tile"><div class="tl">監視開始（累計）</div><div class="tv">4件</div></div>
+<div class="tile"><div class="tl">再エントリー（累計）</div><div class="tv">2件</div></div>
+<div class="tile"><div class="tl">監視中</div><div class="tv">2件</div></div>
+<div class="tile"><div class="tl">決済完了</div><div class="tv">2件</div></div>
+<div class="tile"><div class="tl">保有中</div><div class="tv">0件</div></div>
+</div>
 
-<h2>取引履歴（決済済み）</h2>
-<div class="card"><table><tr><th>決済日</th><th>銘柄</th><th>方向</th><th>期間</th><th>価格</th><th>理由</th><th>損益</th></tr>
-<tr><td>2026-12-03</td><td><b>GC=F</b></td><td>ショート</td>
-<td>2026-11-16 → 2026-12-03</td><td>3853 → 3800.07</td>
-<td>SL決済</td><td class="pos"><b>+¥5,999</b></td></tr><tr><td>2026-12-02</td><td><b>USDJPY=X</b></td><td>ロング</td>
-<td>2026-12-01 → 2026-12-02</td><td>159.611 → 161.207</td>
-<td>take_profit_half</td><td class="pos"><b>+¥176,562</b></td></tr><tr><td>2026-12-02</td><td><b>USDCHF=X</b></td><td>ロング</td>
-<td>2026-12-01 → 2026-12-02</td><td>0.84143 → 0.849844</td>
-<td>take_profit_half</td><td class="pos"><b>+¥43,658</b></td></tr><tr><td>2026-11-30</td><td><b>NATGAS</b></td><td>ロング</td>
-<td>2026-11-27 → 2026-11-30</td><td>3.491 → 3.383</td>
-<td>3日ルール</td><td class="neg"><b>-¥20,336</b></td></tr><tr><td>2026-11-23</td><td><b>NATGAS</b></td><td>ロング</td>
-<td>2026-11-20 → 2026-11-23</td><td>3.411 → 3.237</td>
-<td>SL決済</td><td class="neg"><b>-¥49,757</b></td></tr><tr><td>2026-11-23</td><td><b>^IXIC</b></td><td>ショート</td>
-<td>2026-11-20 → 2026-11-23</td><td>22617.7 → 24089.6</td>
-<td>3日ルール</td><td class="neg"><b>-¥31,541</b></td></tr><tr><td>2026-11-20</td><td><b>SOYOIL</b></td><td>ショート</td>
-<td>2026-11-18 → 2026-11-20</td><td>59.88 → 59.2812</td>
-<td>take_profit_half</td><td class="pos"><b>+¥5,948</b></td></tr><tr><td>2026-11-18</td><td><b>GC=F</b></td><td>ショート</td>
-<td>2026-11-16 → 2026-11-18</td><td>3853 → 3814.47</td>
-<td>take_profit_half</td><td class="pos"><b>+¥4,337</b></td></tr><tr><td>2026-11-12</td><td><b>COFFEE</b></td><td>ショート</td>
-<td>2026-11-11 → 2026-11-12</td><td>269 → 275.95</td>
-<td>SL決済</td><td class="neg"><b>-¥50,324</b></td></tr><tr><td>2026-11-02</td><td><b>GC=F</b></td><td>ショート</td>
-<td>2026-10-30 → 2026-11-02</td><td>3898.9 → 3969.6</td>
-<td>3日ルール</td><td class="neg"><b>-¥19,323</b></td></tr></table></div>
+<h2>トレード履歴</h2>
+<div class="tools">
+<input id="q" type="search" placeholder="銘柄・IDで検索">
+<select id="f-ac"><option value="">資産クラス：すべて</option><option value="fx">為替</option><option value="index">株価指数</option><option value="commodity">商品</option><option value="crypto">暗号通貨</option></select>
+<select id="f-dir"><option value="">方向：すべて</option><option value="long">ロング</option><option value="short">ショート</option></select>
+<select id="f-st"><option value="">状態：すべて</option><option value="completed">決済完了</option><option value="open">保有中</option></select>
+<span class="meta">列見出しクリックで並べ替え。MFE／MAEは日足ベース（R単位）。取引コスト（スプレッド・手数料）は本シミュレーションでは未計上のためN/A。</span></div>
+<div class="tw"><table id="hist"><thead><tr>
+<th data-k="0">Trade ID</th><th data-k="1">銘柄</th><th data-k="2">資産クラス</th><th data-k="3">方向</th><th data-k="4">時間足</th>
+<th data-k="5">フォーメーション</th><th data-k="6">ブレイク種別</th><th data-k="7">エントリー日</th><th data-k="8">エントリー価格</th>
+<th data-k="9">初期SL</th><th data-k="10">初期リスク</th><th data-k="11">目標価格</th><th data-k="12">サイズ</th>
+<th data-k="13">決済日</th><th data-k="14">決済価格</th><th data-k="15">実現損益</th><th data-k="16">実現R</th><th data-k="17">保有期間</th>
+<th data-k="18">MFE</th><th data-k="19">MAE</th><th data-k="20">決済理由</th><th data-k="21">決済内訳</th><th data-k="22">バージョン</th><th data-k="23">コスト</th>
+</tr></thead><tbody><tr data-ac="fx" data-dir="long" data-st="open"><td>T-008</td><td>USDCHF=X</td><td>為替</td><td>ロング</td><td>日足</td><td>水平ブレイクアウト</td><td>ストレートブレイク（暫定）</td><td>2026-12-01</td><td>0.8414</td><td>0.8366</td><td>¥50,000</td><td>0.9043</td><td>5.47e+04</td><td>保有中</td><td>N/A</td><td class="pos">+¥43,658</td><td>+0.87R</td><td>3日</td><td>2.70</td><td>0.64</td><td>—</td><td class="segs">2026-12-02 部分利確（+1%で50%） +¥43,658</td><td>v1.0</td><td>N/A</td></tr><tr data-ac="fx" data-dir="long" data-st="open"><td>T-009</td><td>USDJPY=X</td><td>為替</td><td>ロング</td><td>日足</td><td>水平ブレイクアウト</td><td>ストレートブレイク（暫定）</td><td>2026-12-01</td><td>159.61</td><td>159.38</td><td>¥50,000</td><td>167.87</td><td>2.212e+05</td><td>保有中</td><td>N/A</td><td class="pos">+¥176,562</td><td>+3.53R</td><td>3日</td><td>8.18</td><td>0.46</td><td>—</td><td class="segs">2026-12-02 部分利確（+1%で50%） +¥176,562</td><td>v1.0</td><td>N/A</td></tr><tr data-ac="commodity" data-dir="short" data-st="open"><td>T-004</td><td>SOYOIL</td><td>商品</td><td>ショート</td><td>日足</td><td>水平ブレイクアウト</td><td>ストレートブレイク（暫定）</td><td>2026-11-18</td><td>59.88</td><td>62.4</td><td>¥50,000</td><td>42.99</td><td>124.4</td><td>保有中</td><td>N/A</td><td class="pos">+¥5,948</td><td>+0.12R</td><td>16日</td><td>1.00</td><td>0.94</td><td>—</td><td class="segs">2026-11-20 部分利確（+1%で50%） +¥5,948</td><td>v1.0</td><td>N/A</td></tr><tr data-ac="commodity" data-dir="short" data-st="completed"><td>T-003</td><td>XAUUSD</td><td>商品</td><td>ショート</td><td>日足</td><td>セカンド・ブレイクアウト</td><td>セカンド・ブレイクアウト</td><td>2026-11-16</td><td>3,853.00</td><td>4,074.70</td><td>¥50,000</td><td>N/A</td><td>1.412</td><td>2026-12-03</td><td>3,800.07</td><td class="pos">+¥10,336</td><td>+0.21R</td><td>17日</td><td>1.93</td><td>0.23</td><td>SL到達</td><td class="segs">2026-11-18 部分利確（+1%で50%） +¥4,337／2026-12-03 SL到達 +¥5,999</td><td>v1.0</td><td>N/A</td></tr><tr data-ac="commodity" data-dir="long" data-st="completed"><td>T-007</td><td>NATGAS</td><td>商品</td><td>ロング</td><td>日足</td><td>セカンド・ブレイクアウト</td><td>セカンド・ブレイクアウト</td><td>2026-11-27</td><td>3.491</td><td>3.225</td><td>¥50,000</td><td>N/A</td><td>1180</td><td>2026-11-30</td><td>3.383</td><td class="neg">¥-20,336</td><td>-0.41R</td><td>3日</td><td>0.77</td><td>0.53</td><td>3日ルール</td><td class="segs">2026-11-30 3日ルール ¥-20,336</td><td>v1.0</td><td>N/A</td></tr><tr data-ac="commodity" data-dir="long" data-st="completed"><td>T-005</td><td>NATGAS</td><td>商品</td><td>ロング</td><td>日足</td><td>水平ブレイクアウト</td><td>深いリテスト</td><td>2026-11-20</td><td>3.411</td><td>3.237</td><td>¥50,000</td><td>4.385</td><td>1799</td><td>2026-11-23</td><td>3.237</td><td class="neg">¥-49,757</td><td>-0.99R</td><td>3日</td><td>0.33</td><td>1.79</td><td>SL到達</td><td class="segs">2026-11-23 SL到達 ¥-49,757</td><td>v1.0</td><td>N/A</td></tr><tr data-ac="index" data-dir="short" data-st="completed"><td>T-006</td><td>^IXIC</td><td>株価指数</td><td>ショート</td><td>日足</td><td>水平ブレイクアウト</td><td>ブレイク失敗</td><td>2026-11-20</td><td>22,617.73</td><td>24,939.62</td><td>¥50,000</td><td>20,018.65</td><td>0.1348</td><td>2026-11-23</td><td>24,089.56</td><td class="neg">¥-31,541</td><td>-0.63R</td><td>3日</td><td>0.05</td><td>0.75</td><td>3日ルール</td><td class="segs">2026-11-23 3日ルール ¥-31,541</td><td>v1.0</td><td>N/A</td></tr><tr data-ac="commodity" data-dir="short" data-st="completed"><td>T-002</td><td>COFFEE</td><td>商品</td><td>ショート</td><td>日足</td><td>水平ブレイクアウト</td><td>深いリテスト</td><td>2026-11-11</td><td>269.00</td><td>275.95</td><td>¥50,000</td><td>161.55</td><td>45.33</td><td>2026-11-12</td><td>275.95</td><td class="neg">¥-50,324</td><td>-1.01R</td><td>1日</td><td>0.33</td><td>1.84</td><td>SL到達</td><td class="segs">2026-11-12 SL到達 ¥-50,324</td><td>v1.0</td><td>N/A</td></tr><tr data-ac="commodity" data-dir="short" data-st="completed"><td>T-001</td><td>GC=F</td><td>商品</td><td>ショート</td><td>日足</td><td>水平ブレイクアウト</td><td>ブレイク失敗</td><td>2026-10-30</td><td>3,898.90</td><td>4,081.70</td><td>¥50,000</td><td>3,127.40</td><td>1.733</td><td>2026-11-02</td><td>3,969.60</td><td class="neg">¥-19,323</td><td>-0.39R</td><td>3日</td><td>0.11</td><td>0.76</td><td>3日ルール</td><td class="segs">2026-11-02 3日ルール ¥-19,323</td><td>v1.0</td><td>N/A</td></tr></tbody></table></div>
+<p class="note">エントリー時の判断根拠：スキャナーによる水平境界ブレイクの確定（終値ベース・タッチ3回以上）＋目視確認による選定。個別の根拠メモは記録していないため省略しています。</p>
 
-<h2>シミュレーションのルール</h2>
-<div class="card"><ul class="rules">
-<li>元本1,000万円、1トレードのリスクは5万円固定（元本の0.5%）</li>
-<li>エントリーは、毎朝のスクリーニングで選定された確定ブレイク（水平ラインのみ）の確定日終値</li>
-<li>初期SLはLast Full Day（ブレイク直前に足全体が水準の内側にあった最後の日の安値／高値）</li>
-<li>3日ルール：エントリー後3本の足の間に終値が境界の内側に戻ったら全量決済</li>
-<li>含み益が+1%に達したらポジションの50%を利確。残りはトレーリングSLで追う</li>
-<li>トレーリングSLは1日1回、候補＝終値∓ATR(14)×2（50%利確後は×3）、前日確定のATRを使用し、有利な方向にのみ移動</li>
-<li>資産クラスごとに保有は最大10件。上限で見送ったブレイクは後追いしない</li>
-<li>セカンド・ブレイクアウト：失敗したブレイクは60営業日監視し、極値の再ブレイクで1回だけ再エントリー</li>
-<li>スクリーニング対象は4,390銘柄（日本株・米国株を含む）。株価指数は6指数のみ、為替は27ペア（GBPCHF・AUDCHFを含む）</li>
-</ul></div>
+<h2>戦略バージョン</h2>
+<div class="card">
+<b>Version 1.0</b>（適用開始：2026-12-08）<br>
+<span class="meta">対象：為替・株価指数（6指数）・商品CFD・暗号通貨の日足水平ブレイクアウト（現物株はシミュレーション対象外、スクリーニングのみ）。
+確定条件は日足終値の境界上抜け／下抜け（タッチ3回以上）。初期SLはブレイク前のLast Full Day安値・高値。
+3日ルール（エントリー後3営業日以内に終値が境界内へ戻れば全量決済）。含み益+1%で50%利確、残りはATR(14)×2（利確後は×3）トレーリング。
+1トレードのリスクは元本の0.5%（¥50,000）固定。資産クラスごとに保有上限10件。失敗したブレイクは60営業日監視し、極値の再ブレイクで1回だけ再エントリー（セカンド・ブレイクアウト）。</span><br>
+<span class="meta">変更履歴：v1.0は2026-12-07〜08に確定したルール群（Last Full Day初期SL・3日ルール・セカンド・ブレイクアウト・リスク0.5%・現物株除外・指数6本化・利確後トレーリング×3）を統合した初版です。
+過去の全トレード履歴は現行ルールで再生されたものであるため、全期間成績とバージョン別成績は同一です。ルール変更は承認制とし、変更時は履歴を消去せず新バージョンとして記録します。</span>
+</div>
 
-<p class="foot">本ページはペーパートレードの記録であり、投資助言ではありません。価格データはYahoo Financeの日足終値ベースで、米国市場分は翌朝の時点で前営業日終値により評価しています。商品CFDの価格は先物限月で代用しています。</p>
-</div></body></html>
+<h2>データダウンロード</h2>
+<p class="note">公開データ（市場データそのものは含みません）：
+<a href="data/trades.csv">トレード履歴CSV</a>／<a href="data/equity_curve.csv">資産推移CSV</a>／
+<a href="data/monthly_returns.csv">月別収益率CSV</a>／<a href="data/corrections.csv">修正記録CSV</a>／
+<a href="data/dataset.json">集計データJSON</a></p>
+
+<h2>リンク</h2>
+<p class="note">note（研究記事）：<a href="https://note.com/miyama_shinsen" target="_blank" rel="noopener">note.com/miyama_shinsen</a></p>
+
+<footer>
+<p><b>研究目的・免責事項</b><br>
+本プロジェクトはクラシカルチャートパターンに基づくトレード戦略の研究および検証を目的としています。
+掲載されている成績はペーパートレードによるシミュレーション結果であり、実際の資金運用実績ではありません。
+シミュレーションと実取引では、約定価格、スプレッド、流動性、スリッページなどの違いが生じる可能性があります。
+過去および現在の検証結果は、将来の利益を保証するものではありません。
+本サイトは個別の金融商品の売買を推奨することを目的としません。</p>
+<p>集計方法：統計はトレードアイデア単位（Trade ID）で集計しています。計算方法の詳細は各指標のツールチップおよび「トレード統計」節の注記をご覧ください。
+データに誤記等の修正があった場合は修正記録CSVに記録します。</p>
+<p>© 2026 R Trading Research</p>
+</footer>
+</div>
+<script>
+const PERIODS = {"all": {"count": 6, "wins": 1, "losses": 5, "breakeven": 0, "win_rate_pct": 16.7, "net_jpy": -160945, "gross_profit_jpy": 10336, "gross_loss_jpy": 171281, "avg_win_jpy": 10336, "avg_loss_jpy": 34256, "payoff": 0.3, "avg_r": -0.536, "expectancy_r": -0.536, "profit_factor": 0.06, "cum_r": -3.22, "best_r": 0.21, "worst_r": -1.01, "max_win_streak": 1, "max_lose_streak": 5, "equity_return_pct": 2.77}, "ytd": {"count": 6, "wins": 1, "losses": 5, "breakeven": 0, "win_rate_pct": 16.7, "net_jpy": -160945, "gross_profit_jpy": 10336, "gross_loss_jpy": 171281, "avg_win_jpy": 10336, "avg_loss_jpy": 34256, "payoff": 0.3, "avg_r": -0.536, "expectancy_r": -0.536, "profit_factor": 0.06, "cum_r": -3.22, "best_r": 0.21, "worst_r": -1.01, "max_win_streak": 1, "max_lose_streak": 5, "equity_return_pct": 2.77}, "1y": {"count": 6, "wins": 1, "losses": 5, "breakeven": 0, "win_rate_pct": 16.7, "net_jpy": -160945, "gross_profit_jpy": 10336, "gross_loss_jpy": 171281, "avg_win_jpy": 10336, "avg_loss_jpy": 34256, "payoff": 0.3, "avg_r": -0.536, "expectancy_r": -0.536, "profit_factor": 0.06, "cum_r": -3.22, "best_r": 0.21, "worst_r": -1.01, "max_win_streak": 1, "max_lose_streak": 5, "equity_return_pct": 2.77}, "3m": {"count": 6, "wins": 1, "losses": 5, "breakeven": 0, "win_rate_pct": 16.7, "net_jpy": -160945, "gross_profit_jpy": 10336, "gross_loss_jpy": 171281, "avg_win_jpy": 10336, "avg_loss_jpy": 34256, "payoff": 0.3, "avg_r": -0.536, "expectancy_r": -0.536, "profit_factor": 0.06, "cum_r": -3.22, "best_r": 0.21, "worst_r": -1.01, "max_win_streak": 1, "max_lose_streak": 5, "equity_return_pct": 2.77}, "1m": {"count": 5, "wins": 1, "losses": 4, "breakeven": 0, "win_rate_pct": 20.0, "net_jpy": -141622, "gross_profit_jpy": 10336, "gross_loss_jpy": 151958, "avg_win_jpy": 10336, "avg_loss_jpy": 37990, "payoff": 0.27, "avg_r": -0.566, "expectancy_r": -0.566, "profit_factor": 0.07, "cum_r": -2.83, "best_r": 0.21, "worst_r": -1.01, "max_win_streak": 1, "max_lose_streak": 4, "equity_return_pct": 2.96}};
+const fmtYen = v => v === null ? "N/A" : (v > 0 ? "+¥" : v < 0 ? "-¥" : "¥") + Math.abs(Math.round(v)).toLocaleString();
+function renderPeriod(name) {
+  const s = PERIODS[name];
+  const items = [
+    ["決済完了数", s.count + "件"], ["勝ち / 負け", s.wins + " / " + s.losses],
+    ["勝率", s.win_rate_pct === null ? "N/A" : s.win_rate_pct.toFixed(1) + "%"],
+    ["期待値", s.expectancy_r === null ? "N/A" : s.expectancy_r.toFixed(3) + " R"],
+    ["PF", s.profit_factor === null ? "N/A" : s.profit_factor],
+    ["純損益", fmtYen(s.net_jpy)],
+    ["累積R", s.cum_r === null ? "N/A" : s.cum_r.toFixed(2)],
+    ["期間の評価額変化率", s.equity_return_pct === null ? "N/A" : (s.equity_return_pct >= 0 ? "+" : "") + s.equity_return_pct.toFixed(2) + "%"]];
+  document.getElementById("period-stats").innerHTML =
+    items.map(([l, v]) => `<div class="tile"><div class="tl">${l}</div><div class="tv">${v}</div></div>`).join("");
+}
+document.getElementById("pbtns").addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON") return;
+  document.querySelectorAll("#pbtns button").forEach(b => b.classList.toggle("on", b === e.target));
+  renderPeriod(e.target.dataset.p);
+});
+renderPeriod("all");
+const rows = () => Array.from(document.querySelectorAll("#hist tbody tr"));
+function applyFilter() {
+  const q = document.getElementById("q").value.toLowerCase();
+  const ac = document.getElementById("f-ac").value, dr = document.getElementById("f-dir").value, st = document.getElementById("f-st").value;
+  rows().forEach(r => {
+    const ok = (!q || r.textContent.toLowerCase().includes(q)) &&
+      (!ac || r.dataset.ac === ac) && (!dr || r.dataset.dir === dr) && (!st || r.dataset.st === st);
+    r.style.display = ok ? "" : "none";
+  });
+}
+["q", "f-ac", "f-dir", "f-st"].forEach(id => document.getElementById(id).addEventListener("input", applyFilter));
+let asc = {};
+document.querySelectorAll("#hist th").forEach(th => th.addEventListener("click", () => {
+  const k = +th.dataset.k, tb = document.querySelector("#hist tbody");
+  const rs = rows(); asc[k] = !asc[k];
+  rs.sort((a, b) => {
+    const x = a.children[k].textContent.replace(/[¥,+R日件]/g, ""), y = b.children[k].textContent.replace(/[¥,+R日件]/g, "");
+    const nx = parseFloat(x), ny = parseFloat(y);
+    const c = (!isNaN(nx) && !isNaN(ny)) ? nx - ny : x.localeCompare(y);
+    return asc[k] ? c : -c;
+  });
+  rs.forEach(r => tb.appendChild(r));
+}));
+</script>
+</body></html>
