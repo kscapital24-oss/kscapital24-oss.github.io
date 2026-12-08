@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09 01:19",
+ "generated_at": "2026-12-09 06:50",
  "data_as_of": "2026-12-04",
  "meta": {
   "brand": "R Trading Research",
@@ -51,7 +51,7 @@
   "dd_recovery_days": 20,
   "dd_unrecovered": false,
   "recovery_factor": 4.68,
-  "open_risk_jpy": 58935,
+  "open_risk_jpy": 142774,
   "avg_holding_days": 10.0,
   "sortino": 10.79
  },
