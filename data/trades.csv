@@ -1,5 +1,7 @@
 ﻿trade_id,symbol,display,asset_class,direction,timeframe,pattern,breakout_type,entry_date,entry_price,initial_sl,risk_jpy,target,qty,exit_date,exit_price,exit_reason,realized_jpy,realized_r,holding_days,mfe_r,mae_r,status,strategy_version
 T-001,GC=F,GC=F,commodity,short,日足,horizontal,ブレイク失敗,2026-10-30,3898.89990234375,4081.699951171875,50000,3127.3999,1.7333077829938,2026-11-02,3969.60009765625,three_day_rule,-19323,-0.386,3,0.11,0.76,completed,1.0
 T-002,GC=F,XAUUSD,commodity,short,日足,second_breakout,セカンド・ブレイクアウト,2026-11-16,3853.0,4074.699951171875,50000,,1.4115036104900298,2026-12-03,3800.0680711639316,stop,10336,0.207,17,1.93,0.23,completed,1.0
-T-003,USDCHF=X,USDCHF=X,fx,long,日足,horizontal,ストレートブレイク,2026-12-01,0.8414300084114075,0.8366100192070007,50000,0.9043,54697.66657679769,,,,43658,0.873,3,2.7,0.64,open,1.0
-T-004,USDJPY=X,USDJPY=X,fx,long,日足,horizontal,ストレートブレイク,2026-12-02,160.7100067138672,159.38499450683594,50000,167.869,37735.50140494726,,,,0,0.0,2,0.57,0.4,open,1.0
+T-003,USDCHF=X,USDCHF=X,fx,long,日足,horizontal,ストレートブレイク,2026-12-01,0.8414300084114075,0.8366100192070007,50000,0.9043,54697.66657679769,,,,43658,0.873,7,3.01,0.64,open,1.0
+T-004,USDJPY=X,USDJPY=X,fx,long,日足,horizontal,ストレートブレイク,2026-12-02,160.7100067138672,159.38499450683594,50000,167.869,37735.50140494726,,,,0,0.0,6,0.57,0.4,open,1.0
+T-005,CHFJPY=X,CHFJPY,fx,short,日足,horizontal,ストレートブレイク,2026-12-08,187.57899475097656,188.95799255371094,50000,181.701,36258.215858543386,,,,0,0.0,0,0.01,0.2,open,1.0
+T-006,GBPCHF=X,GBPCHF,fx,long,日足,second_breakout,セカンド・ブレイクアウト,2026-12-08,1.1131099462509155,1.1052500009536743,50000,1.172,33913.00521937026,,,,0,0.0,0,0.11,0.06,open,1.0

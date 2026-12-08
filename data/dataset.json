@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-09 06:50",
- "data_as_of": "2026-12-04",
+ "generated_at": "2026-12-09 08:20",
+ "data_as_of": "2026-12-08",
  "meta": {
   "brand": "R Trading Research",
   "sim_start": "2026-10-30",
   "public_start": "2026-12-08",
-  "elapsed_days": 35,
+  "elapsed_days": 39,
   "principal_jpy": 10000000,
   "risk_jpy": 50000,
   "version": "1.0",
@@ -13,14 +13,14 @@
   "paper": true
  },
  "account": {
-  "equity_jpy": 10102135,
+  "equity_jpy": 10041782,
   "balance_jpy": 10034671,
   "realized_jpy": 34671,
-  "unrealized_jpy": 67464,
-  "total_return_pct": 1.02,
+  "unrealized_jpy": 7111,
+  "total_return_pct": 0.42,
   "realized_return_pct": 0.35,
-  "month_return_pct": 0.96,
-  "year_return_pct": 1.02
+  "month_return_pct": 1.0,
+  "year_return_pct": 1.06
  },
  "stats": {
   "count": 2,
@@ -50,15 +50,15 @@
   "current_dd_pct": 0.0,
   "dd_recovery_days": 20,
   "dd_unrecovered": false,
-  "recovery_factor": 4.68,
-  "open_risk_jpy": 142774,
+  "recovery_factor": 1.91,
+  "open_risk_jpy": 182680,
   "avg_holding_days": 10.0,
-  "sortino": 10.79
+  "sortino": 10.71
  },
  "counts": {
-  "ideas": 4,
+  "ideas": 6,
   "completed": 2,
-  "open": 2
+  "open": 4
  },
  "trades": [
   {
@@ -185,11 +185,11 @@
    "exit_date": null,
    "exit_price": null,
    "exit_reason": null,
-   "unrealized_jpy": 58974,
-   "last_close": 0.8528599739074707,
+   "unrealized_jpy": 62619,
+   "last_close": 0.8535900115966797,
    "current_sl": 0.8366100192070007,
-   "holding_days": 3,
-   "mfe_r": 2.7,
+   "holding_days": 7,
+   "mfe_r": 3.01,
    "mae_r": 0.64,
    "breakout_type": "ストレートブレイク",
    "breakout_type_provisional": true
@@ -219,14 +219,82 @@
    "exit_date": null,
    "exit_price": null,
    "exit_reason": null,
-   "unrealized_jpy": 8490,
-   "last_close": 160.93499755859375,
+   "unrealized_jpy": 1132,
+   "last_close": 160.74000549316406,
    "current_sl": 159.38499450683594,
-   "holding_days": 2,
+   "holding_days": 6,
    "mfe_r": 0.57,
    "mae_r": 0.4,
    "breakout_type": "ストレートブレイク",
    "breakout_type_provisional": true
+  },
+  {
+   "trade_id": "T-005",
+   "symbol": "CHFJPY=X",
+   "display": "CHFJPY",
+   "name": "CHFJPY",
+   "asset_class": "fx",
+   "direction": "short",
+   "timeframe": "日足",
+   "pattern_type": "horizontal",
+   "entry_date": "2026-12-08",
+   "entry_price": 187.57899475097656,
+   "initial_sl": 188.95799255371094,
+   "risk_jpy": 50000,
+   "target": 181.701,
+   "boundary": 188.008,
+   "qty_initial": 36258.215858543386,
+   "segments": [],
+   "status": "open",
+   "version": "1.0",
+   "realized_jpy": 0,
+   "realized_r": 0.0,
+   "tp_done": false,
+   "exit_date": null,
+   "exit_price": null,
+   "exit_reason": null,
+   "unrealized_jpy": -25925,
+   "last_close": 188.29400634765625,
+   "current_sl": 188.95799255371094,
+   "holding_days": 0,
+   "mfe_r": 0.01,
+   "mae_r": 0.2,
+   "breakout_type": "ストレートブレイク",
+   "breakout_type_provisional": true
+  },
+  {
+   "trade_id": "T-006",
+   "symbol": "GBPCHF=X",
+   "display": "GBPCHF",
+   "name": "GBPCHF",
+   "asset_class": "fx",
+   "direction": "long",
+   "timeframe": "日足",
+   "pattern_type": "second_breakout",
+   "entry_date": "2026-12-08",
+   "entry_price": 1.1131099462509155,
+   "initial_sl": 1.1052500009536743,
+   "risk_jpy": 50000,
+   "target": 1.172,
+   "boundary": 1.1111,
+   "qty_initial": 33913.00521937026,
+   "segments": [],
+   "status": "open",
+   "version": "1.0",
+   "realized_jpy": 0,
+   "realized_r": 0.0,
+   "tp_done": false,
+   "exit_date": null,
+   "exit_price": null,
+   "exit_reason": null,
+   "unrealized_jpy": -30715,
+   "last_close": 1.108299970626831,
+   "current_sl": 1.1052500009536743,
+   "holding_days": 0,
+   "mfe_r": 0.11,
+   "mae_r": 0.06,
+   "breakout_type": "セカンド・ブレイクアウト",
+   "breakout_type_provisional": false
   }
  ],
  "series": [
@@ -411,6 +479,20 @@
    "balance_jpy": 10034671,
    "dd_pct": 0.0,
    "dd_balance_pct": 0.0
+  },
+  {
+   "date": "2026-12-07",
+   "equity_jpy": 10098422.831901697,
+   "balance_jpy": 10034671,
+   "dd_pct": -0.04,
+   "dd_balance_pct": 0.0
+  },
+  {
+   "date": "2026-12-08",
+   "equity_jpy": 10106186.859383028,
+   "balance_jpy": 10034671,
+   "dd_pct": 0.0,
+   "dd_balance_pct": 0.0
   }
  ],
  "cum_r": [
@@ -450,9 +532,9 @@
   },
   {
    "month": "2026-12",
-   "return_pct": 0.96,
-   "pnl_jpy": 96041,
-   "equity_jpy": 10102135.946939023
+   "return_pct": 1.0,
+   "pnl_jpy": 100091,
+   "equity_jpy": 10106186.859383028
   }
  ],
  "breakdowns": {
@@ -656,8 +738,8 @@
    "worst_r": -0.39,
    "max_win_streak": 0,
    "max_lose_streak": 1,
-   "detected": 3,
-   "entered": 3,
+   "detected": 4,
+   "entered": 4,
    "failure_rate_pct": 100.0,
    "avg_holding_days": 3.0
   },
@@ -681,8 +763,8 @@
    "worst_r": 0.21,
    "max_win_streak": 1,
    "max_lose_streak": 0,
-   "detected": 1,
-   "entered": 1,
+   "detected": 2,
+   "entered": 2,
    "failure_rate_pct": 0.0,
    "avg_holding_days": 17.0
   }
@@ -739,7 +821,7 @@
    "worst_r": -0.39,
    "max_win_streak": 1,
    "max_lose_streak": 1,
-   "equity_return_pct": 1.02
+   "equity_return_pct": 1.06
   },
   "ytd": {
    "count": 2,
@@ -761,7 +843,7 @@
    "worst_r": -0.39,
    "max_win_streak": 1,
    "max_lose_streak": 1,
-   "equity_return_pct": 1.02
+   "equity_return_pct": 1.06
   },
   "1y": {
    "count": 2,
@@ -783,7 +865,7 @@
    "worst_r": -0.39,
    "max_win_streak": 1,
    "max_lose_streak": 1,
-   "equity_return_pct": 1.02
+   "equity_return_pct": 1.06
   },
   "3m": {
    "count": 2,
@@ -805,7 +887,7 @@
    "worst_r": -0.39,
    "max_win_streak": 1,
    "max_lose_streak": 1,
-   "equity_return_pct": 1.02
+   "equity_return_pct": 1.06
   },
   "1m": {
    "count": 1,
@@ -827,14 +909,14 @@
    "worst_r": 0.21,
    "max_win_streak": 1,
    "max_lose_streak": 0,
-   "equity_return_pct": 1.22
+   "equity_return_pct": 1.26
   }
  },
  "sb": {
   "watch_started": 1,
-  "entries": 1,
+  "entries": 2,
   "active_watch": 0,
   "completed": 1,
-  "open": 0
+  "open": 1
  }
 }
