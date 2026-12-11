@@ -19,6 +19,13 @@ a{color:#c9a227} img.logo{height:44px;vertical-align:middle}
 border:1px solid #c9a227;border-radius:999px;padding:10px 18px;text-decoration:none;
 font-weight:700;font-size:15px;white-space:nowrap}
 .xlink:hover{background:#1a1a1a} .xlink svg{width:18px;height:18px;fill:#fff}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.controls button{background:#0e1528;color:#e8ecf3;border:1px solid #263354;
+border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
+.controls button.active{background:#c9a227;color:#0b1020;border-color:#c9a227;font-weight:700}
+.controls input[type=date]{background:#0e1528;color:#e8ecf3;border:1px solid #263354;
+border-radius:8px;padding:6px 8px;font-size:13px;color-scheme:dark}
+.controls .sep{width:1px;height:22px;background:#263354;margin:0 4px}
 </style></head><body><div class="wrap">
 <div class="header"><img class="logo" src="logo.png" alt="R Trading Research">
 <a class="xlink" href="https://x.com/miyama_shisan" target="_blank" rel="noopener"
@@ -35,8 +42,108 @@ aria-label="Xでフォロー">
 <p class="muted">初期資金¥1,000,000／純損益 ¥211,166／
 最大DD 3.8%／累計 19.60R。
 エントリー時点の残高でリスク額を決める方式では ¥1,204,768（同時保有が重なるため差が出る）。</p>
-<svg viewBox="0 0 980 260" role="img"><text x="4" y="18" fill="#9aa4b2" font-size="12">¥1,253,461</text><text x="4" y="252" fill="#9aa4b2" font-size="12">¥948,163</text><polyline fill="none" stroke="#c9a227" stroke-width="2" points="118.0,201.8 124.3,195.3 130.7,191.6 137.0,191.6 143.3,197.5 149.7,193.8 156.0,195.6 162.3,195.9 168.6,197.7 175.0,196.2 181.3,199.0 187.6,203.2 194.0,203.0 200.3,207.8 206.6,210.7 213.0,213.7 219.3,211.3 225.6,215.9 232.0,210.5 238.3,207.1 244.6,208.8 250.9,207.9 257.3,196.8 263.6,196.6 269.9,203.6 276.3,199.5 282.6,193.6 288.9,190.0 295.3,185.0 301.6,186.0 307.9,182.6 314.3,177.2 320.6,168.4 326.9,167.5 333.2,170.5 339.6,170.8 345.9,168.0 352.2,166.5 358.6,166.3 364.9,169.7 371.2,174.5 377.6,171.2 383.9,170.5 390.2,169.6 396.6,174.0 402.9,168.3 409.2,173.6 415.5,176.6 421.9,172.8 428.2,169.4 434.5,165.8 440.9,172.9 447.2,166.8 453.5,159.7 459.9,161.6 466.2,165.6 472.5,167.0 478.9,160.7 485.2,166.9 491.5,168.5 497.8,169.2 504.2,167.2 510.5,174.1 516.8,176.3 523.2,183.3 529.5,177.8 535.8,172.2 542.2,166.1 548.5,166.3 554.8,158.3 561.2,161.0 567.5,160.0 573.8,159.6 580.2,161.5 586.5,158.3 592.8,160.0 599.1,161.5 605.5,165.9 611.8,168.3 618.1,161.5 624.5,155.5 630.8,150.5 637.1,145.7 643.5,138.4 649.8,139.6 656.1,140.6 662.5,142.4 668.8,137.3 675.1,139.0 681.4,138.9 687.8,140.8 694.1,140.0 700.4,147.8 706.8,151.2 713.1,155.3 719.4,160.2 725.8,159.6 732.1,163.1 738.4,165.1 744.8,154.0 751.1,161.1 757.4,157.0 763.7,152.1 770.1,154.6 776.4,158.8 782.7,125.6 789.1,107.6 795.4,96.8 801.7,86.3 808.1,71.8 814.4,60.8 820.7,55.2 827.1,60.4 833.4,57.5 839.7,61.4 846.0,62.3 852.4,65.0 858.7,57.5 865.0,54.6 871.4,59.0 877.7,61.7 884.0,66.8 890.4,70.5 896.7,77.7 903.0,76.8 909.4,72.2 915.7,64.9 922.0,57.6 928.3,51.6 934.7,47.4 941.0,41.0 947.3,39.1 953.7,44.4 960.0,53.4"/></svg>
-<p class="muted">確定残高の推移（決済順・円）</p></div>
+<div class="controls">
+<button id="btn-compound" class="active" onclick="setMode('compound')">複利</button>
+<button id="btn-simple" onclick="setMode('simple')">単利</button>
+<span class="sep"></span>
+<button class="preset active" onclick="setPreset(0,this)">全期間</button>
+<button class="preset" onclick="setPreset(30,this)">直近1ヶ月</button>
+<button class="preset" onclick="setPreset(90,this)">直近3ヶ月</button>
+<span class="sep"></span>
+<input type="date" id="pstart" value="2026-09-03" min="2026-09-03" max="2026-12-10">
+<span class="muted">〜</span>
+<input type="date" id="pend" value="2026-12-10" min="2026-09-03" max="2026-12-10">
+</div>
+<div id="balance-chart"></div>
+<p class="muted" id="chart-stats"></p>
+<p class="muted">確定残高の推移（決済日ベース）。単利は1R=¥10,000固定、複利は1R=残高の1%。期間を指定すると、その期間の損益と期首→期末残高を表示する。</p>
+
+<script>
+const TRADES = [["2026-09-03", -0.98424, "EBAY"], ["2026-09-04", 0.98036, "UKOIL"], ["2026-09-04", 0.54236, "USOIL"], ["2026-09-07", 0.00603, "3988.HK"], ["2026-09-07", -0.88099, "JP225"], ["2026-09-08", 0.55755, "USDJPY"], ["2026-09-08", -0.26685, "AUDCAD"], ["2026-09-08", -0.03807, "US500"], ["2026-09-08", -0.26835, "SONY"], ["2026-09-08", 0.21492, "EURGBP"], ["2026-09-09", -0.41522, "DE40"], ["2026-09-11", -0.627, "GBPCAD"], ["2026-09-11", 0.023557, "XAUUSD"], ["2026-09-16", -0.710643, "EURGBP"], ["2026-09-17", -0.4511, "UKOIL"], ["2026-09-17", -0.452086, "XAGUSD"], ["2026-09-18", 0.371907, "HK50"], ["2026-09-18", -0.700557, "JP225"], ["2026-09-18", 0.821764, "ETH"], ["2026-09-18", 0.513443, "USDCHF"], ["2026-09-21", -0.245814, "CADCHF"], ["2026-09-22", 0.1252, "EURAUD"], ["2026-09-23", 1.688964, "USTEC"], ["2026-09-23", 0.025243, "AUDCAD"], ["2026-09-23", -1.033571, "EURAUD"], ["2026-09-24", 0.611336, "AUDNZD"], ["2026-09-24", 0.884136, "EURSGD"], ["2026-09-24", 0.542779, "PEP"], ["2026-09-24", 0.735557, "USDCAD"], ["2026-09-24", -0.144243, "EURJPY"], ["2026-09-24", 0.501693, "USDCHF"], ["2026-09-25", 0.777107, "GS"], ["2026-09-25", 1.279114, "SOLUSD"], ["2026-09-25", 0.127957, "XAUUSD"], ["2026-09-25", -0.428471, "US500"], ["2026-09-25", -0.040543, "BTCUSD"], ["2026-09-25", 0.408157, "UKOIL"], ["2026-09-25", 0.209814, "EURJPY"], ["2026-09-25", 0.0226, "NZDSGD"], ["2026-09-25", -0.474257, "MA"], ["2026-09-25", -0.699536, "SONY"], ["2026-09-25", 0.484143, "MU"], ["2026-09-30", 0.097957, "MU"], ["2026-09-30", 0.129257, "MA"], ["2026-10-01", -0.625936, "XPTUSD"], ["2026-10-02", 0.815286, "AUDCAD"], ["2026-10-04", -0.757171, "EURNZD"], ["2026-10-05", -0.438293, "AUDJPY"], ["2026-10-05", 0.560329, "BTCUSD"], ["2026-10-05", 0.490779, "KO"], ["2026-10-05", 0.514207, "MSFT"], ["2026-10-06", -1.017436, "GBPCAD"], ["2026-10-07", 0.877871, "NVDA"], ["2026-10-08", 1.017364, "F40"], ["2026-10-08", -0.264093, "USTEC"], ["2026-10-09", -0.57055, "NZDCAD"], ["2026-10-09", -0.195686, "EURCAD"], ["2026-10-14", 0.903714, "EURGBP"], ["2026-10-14", -0.886586, "US500"], ["2026-10-14", -0.224071, "EURZAR"], ["2026-10-14", -0.099929, "GBPNZD"], ["2026-10-15", 0.279629, "EURAUD"], ["2026-10-15", -0.987371, "EURNZD"], ["2026-10-15", -0.317029, "EURUSD"], ["2026-10-15", -1.008707, "USDCAD"], ["2026-10-15", 0.805214, "USDCAD"], ["2026-10-16", 0.806293, "XPTUSD"], ["2026-10-16", 0.882643, "CAT"], ["2026-10-16", -0.021907, "UKOIL"], ["2026-10-16", 1.131329, "XAGUSD"], ["2026-10-16", -0.382014, "US2000"], ["2026-10-16", 0.146907, "USOIL"], ["2026-10-16", 0.060021, "GBPNZD"], ["2026-10-16", -0.268586, "STOXX"], ["2026-10-16", 0.45615, "AIRF"], ["2026-10-16", -0.249679, "AAPL"], ["2026-10-16", -0.206614, "KO"], ["2026-10-22", -0.630621, "GBPJPY"], ["2026-10-23", -0.336407, "US30"], ["2026-10-30", 0.977836, "700/HK"], ["2026-10-30", 0.843257, "EURAUD"], ["2026-10-30", 0.706893, "TSLA"], ["2026-10-30", 0.667207, "GOOGL"], ["2026-10-30", 1.010414, "UKOIL"], ["2026-10-30", -0.162729, "EBAY"], ["2026-10-30", -0.13275, "JP225"], ["2026-10-30", -0.254486, "AAPL"], ["2026-10-30", 0.701629, "XAGUSD"], ["2026-10-30", -0.221307, "CADCHF"], ["2026-10-30", 0.010336, "GBPNZD"], ["2026-10-30", -0.260243, "EURUSD"], ["2026-10-30", 0.105429, "USTEC"], ["2026-11-10", -1.070757, "JP225"], ["2026-11-11", -0.470043, "US500"], ["2026-11-12", -0.574114, "GBPCAD"], ["2026-11-16", -0.695886, "EU50"], ["2026-11-17", 0.089457, "USDJPY"], ["2026-11-18", -0.496971, "EURAUD"], ["2026-11-19", -0.2758, "GBPCHF"], ["2026-11-20", 1.573357, "AUDCAD"], ["2026-11-20", -0.992429, "USDJPY"], ["2026-11-23", 0.581629, "NZDUSD"], ["2026-11-23", 0.688886, "JP225"], ["2026-11-24", -0.351371, "USDCHF"], ["2026-11-24", -0.586186, "CHFJPY"], ["2026-11-25", 4.6829, "AUDUSD"], ["2026-11-25", 2.437014, "AUDJPY"], ["2026-11-25", 1.413957, "GBPAUD"], ["2026-11-25", 1.365386, "XAUUSD"], ["2026-11-25", 1.860257, "AUDCHF"], ["2026-11-25", 1.385829, "EURAUD"], ["2026-11-25", 0.6921, "US500"], ["2026-11-25", -0.644343, "USDCAD"], ["2026-11-25", 0.362571, "NZDCAD"], ["2026-11-25", -0.479257, "UK100"], ["2026-11-25", -0.107886, "EURGBP"], ["2026-11-25", -0.341314, "NATGAS"], ["2026-11-25", 0.933829, "GBPCHF"], ["2026-11-25", 0.360714, "USOIL"], ["2026-11-26", -0.537986, "UK100"], ["2026-11-26", -0.341314, "NGAS"], ["2026-11-27", -0.633686, "EURGBP"], ["2026-12-01", -0.4566, "NZDCHF"], ["2026-12-03", -0.901686, "SGDJPY"], ["2026-12-03", 0.109329, "AUDCAD"], ["2026-12-04", 0.5795, "GBPUSD"], ["2026-12-07", 0.922671, "EURCAD"], ["2026-12-07", 0.904229, "EURCAD"], ["2026-12-08", 0.751486, "GBPCAD"], ["2026-12-09", 0.509714, "NZDUSD"], ["2026-12-09", 0.778114, "NZDCAD"], ["2026-12-10", 0.230143, "CADCHF"], ["2026-12-10", -0.6352, "CHFJPY"], ["2026-12-10", -1.095171, "UK100"]];
+let mode = 'compound';
+const yen = v => '¥' + Math.round(v).toLocaleString('ja-JP');
+function balances(m) {
+  let bal = 1000000; const pts = [];
+  for (const [d, r, sym] of TRADES) {
+    bal += (m === 'compound' ? r * 0.01 * bal : r * 10000);
+    pts.push({d, r, sym, bal});
+  }
+  return pts;
+}
+function render() {
+  const start = document.getElementById('pstart').value;
+  const end = document.getElementById('pend').value;
+  const all = balances(mode);
+  let startBal = 1000000;
+  for (const p of all) if (p.d < start) startBal = p.bal;
+  const inP = all.filter(p => p.d >= start && p.d <= end);
+  const pts = [{d: start, bal: startBal, r: 0, sym: ''}].concat(inP);
+  const endBal = pts[pts.length - 1].bal;
+  const pnl = endBal - startBal;
+  const cumR = inP.reduce((a, p) => a + p.r, 0);
+  document.getElementById('chart-stats').textContent =
+    (mode === 'compound' ? '複利（1R=残高の1%）' : '単利（1R=¥10,000固定）') +
+    '｜' + start + '〜' + end + '｜' + inP.length + 'トレード｜累計' +
+    cumR.toFixed(2) + 'R｜期首 ' + yen(startBal) + ' → 期末 ' + yen(endBal) +
+    '｜期間損益 ' + (pnl >= 0 ? '+' : '') + yen(pnl) +
+    '（' + (pnl / startBal * 100).toFixed(1) + '%）';
+  const W = 980, H = 300, L = 118, Rr = 20, T = 16, B = 34;
+  let lo = Math.min(...pts.map(p => p.bal)), hi = Math.max(...pts.map(p => p.bal));
+  const pad = (hi - lo) * 0.08 || 10000; lo -= pad; hi += pad;
+  const X = i => L + i * (W - L - Rr) / Math.max(pts.length - 1, 1);
+  const Y = v => H - B - (v - lo) / (hi - lo) * (H - T - B);
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img">';
+  svg += '<text x="4" y="18" fill="#9aa4b2" font-size="12">' + yen(hi) + '</text>';
+  svg += '<text x="4" y="' + (H - 18) + '" fill="#9aa4b2" font-size="12">' + yen(lo) + '</text>';
+  if (lo < startBal && startBal < hi) {
+    svg += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(startBal) +
+      '" y2="' + Y(startBal) + '" stroke="#445" stroke-dasharray="4 4"/>';
+  }
+  svg += '<polyline fill="none" stroke="#c9a227" stroke-width="2" points="' +
+    pts.map((p, i) => X(i).toFixed(1) + ',' + Y(p.bal).toFixed(1)).join(' ') + '"/>';
+  pts.forEach((p, i) => {
+    if (i === 0) return;
+    svg += '<circle cx="' + X(i) + '" cy="' + Y(p.bal) + '" r="7" fill="transparent">' +
+      '<title>' + p.d + ' ' + p.sym + ' ' + p.r.toFixed(2) + 'R 残高' + yen(p.bal) +
+      '</title></circle>';
+  });
+  svg += '<text x="' + L + '" y="' + (H - 6) + '" fill="#9aa4b2" font-size="12">' + start + '</text>';
+  svg += '<text x="' + (W - Rr - 76) + '" y="' + (H - 6) + '" fill="#9aa4b2" font-size="12">' + end + '</text>';
+  svg += '</svg>';
+  document.getElementById('balance-chart').innerHTML = svg;
+}
+function setMode(m) {
+  mode = m;
+  document.getElementById('btn-compound').classList.toggle('active', m === 'compound');
+  document.getElementById('btn-simple').classList.toggle('active', m === 'simple');
+  render();
+}
+function setPreset(days, btn) {
+  const end = '2026-12-10';
+  let start = '2026-09-03';
+  if (days) {
+    const d = new Date(end + 'T00:00:00');
+    d.setDate(d.getDate() - days);
+    start = d.toISOString().slice(0, 10);
+    if (start < '2026-09-03') start = '2026-09-03';
+  }
+  document.getElementById('pstart').value = start;
+  document.getElementById('pend').value = end;
+  document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  render();
+}
+document.getElementById('pstart').addEventListener('change', () => {
+  document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
+  render();
+});
+document.getElementById('pend').addEventListener('change', () => {
+  document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
+  render();
+});
+render();
+</script>
+</div>
 <div class="card"><h2>保有中</h2><table>
 <tr><th>銘柄</th><th>Entry</th><th>Core決済</th><th>状態</th><th>保有日数</th></tr>
 <tr><td>EURAUD</td><td>2026-08-24</td><td>2026-09-08</td><td>Runner保有中</td><td>109日</td></tr><tr><td>USDJPY</td><td>2026-11-26</td><td>2026-12-01</td><td>Runner保有中</td><td>15日</td></tr></table>
