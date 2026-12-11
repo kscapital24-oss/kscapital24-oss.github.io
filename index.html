@@ -145,9 +145,9 @@ render();
 </script>
 </div>
 <div class="card"><h2>保有中</h2><table>
-<tr><th>銘柄</th><th>Entry</th><th>Core決済</th><th>状態</th><th>保有日数</th></tr>
-<tr><td>USDJPY</td><td>2026-11-26</td><td>2026-12-01</td><td>Runner保有中</td><td>15日</td></tr></table>
-<p class="muted">Runner保有中の取引は確定統計・確定残高には含めず、全決済後に反映する。</p></div>
+<tr><th>銘柄</th><th>方向</th><th>Entry</th><th>含み損益</th><th>保有日数</th></tr>
+<tr><td>CHFJPY</td><td>ショート</td><td>2026-12-11 02:06</td><td class=neg>-0.24R</td><td>0日</td></tr><tr><td>GBPCHF</td><td>ロング</td><td>2026-12-08 13:41</td><td class=pos>0.41R</td><td>3日</td></tr><tr><td>GBPUSD</td><td>ショート</td><td>2026-12-08 00:45</td><td class=pos>0.47R</td><td>3日</td></tr><tr><td>JP225</td><td>ショート</td><td>2026-12-07 08:13</td><td class=pos>0.52R</td><td>4日</td></tr><tr><td>NGAS</td><td>ロング</td><td>2026-12-04 01:08</td><td class=pos>0.71R</td><td>7日</td></tr><tr><td>SGDJPY</td><td>ロング</td><td>2026-12-09 11:35</td><td class=neg>-0.15R</td><td>2日</td></tr><tr><td>US500</td><td>ショート</td><td>2026-12-08 14:34</td><td class=pos>0.60R</td><td>3日</td></tr><tr><td>USDCAD</td><td>ロング</td><td>2026-12-10 02:42</td><td class=pos>0.68R</td><td>1日</td></tr><tr><td>USDJPY</td><td>ロング</td><td>2026-11-26 13:27</td><td class=pos>1.00R</td><td>15日</td></tr><tr><td>XAUUSD</td><td>ショート</td><td>2026-12-11 02:20</td><td class=neg>-0.01R</td><td>0日</td></tr></table>
+<p class="muted">2026-12-11 10:46 JST時点のスナップショット（毎日朝8時更新）。含み損益合計 3.99R。確定統計・確定残高には含めず、全決済後に反映する。</p></div>
 <div class="card"><h2>エッジ監視 KPI</h2><div class="grid">
 <div class="kpi"><span>確定トレード数</span><b>136</b></div><div class="kpi"><span>累計R</span><b>21.52R</b></div><div class="kpi"><span>期待値</span><b>0.158R/trade</b></div><div class="kpi"><span>勝率</span><b>52.9%</b></div><div class="kpi"><span>PF</span><b>1.69</b></div><div class="kpi"><span>平均勝ちR</span><b>0.73R</b></div><div class="kpi"><span>平均損失R</span><b>0.49R</b></div><div class="kpi"><span>Gain to Pain</span><b>0.687</b></div><div class="kpi"><span>最大DD</span><b>3.86R</b></div><div class="kpi"><span>現在DD</span><b>1.73R</b></div><div class="kpi"><span>最大連敗</span><b>5</b></div><div class="kpi"><span>最大利益 / 最大損失</span><b>4.68R / -1.10R</b></div><div class="kpi"><span>直近20期待値</span><b>0.027R</b></div><div class="kpi"><span>直近50期待値</span><b>0.226R</b></div><div class="kpi"><span>直近20 PF</span><b>1.10</b></div><div class="kpi"><span>BE近辺（|R|<0.05）</span><b>8件</b></div><div class="kpi"><span>純損益（100万円口座）</span><b>¥234,433</b></div><div class="kpi"><span>パレート比率｜純益の80%超を稼いだ上位トレード</span><b>上位6.6%（9件）</b></div>
 </div><p class="muted">パレート比率：勝ちトレードを大きい順に積み上げると、上位9件（全体の6.6%）で累計+18.33Rとなり、純益+21.52Rの85.2%に達する。上位12件（8.8%）で純益の100%を超える（101.8%）。残りのトレードは、少数の大きな勝ちを見つけるための探索コストとして損失を小さく抑えることが仕事になる。</p></div>
@@ -178,7 +178,7 @@ Runner累計 13.63R（PF 2.30）</p></div>
 <div class="card"><h2>計算定義・注意</h2><p class="muted">
 取引の内容は実際の記録を使い、Trade R（初期リスクに対する損益の倍率、手数料・スワップ込み）を
 架空の100万円口座に当てはめている。1R＝その時点の残高の1%とし、決済順に複利で追跡する。
-Runner保有中の取引1件は確定統計・確定残高から除外し、全決済後に反映する。含み損・同時保有リスクは対象外。
+保有中のポジションは毎日朝8時時点のスナップショットで、含み損益はR換算で表示する。確定統計・確定残高には含めず、全決済後に反映する。
 これは架空の100万円口座のシミュレーションであり、実際の口座残高推移ではない。
 出金・報酬・評価料は含まない。過去の実績は将来の成果を保証しない。本ページは投資助言ではない。</p></div>
 </div></body></html>
