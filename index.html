@@ -15,7 +15,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{padding:7px 8px;border-bottom:1px solid #263354;text-align:right}
 th:first-child,td:first-child{text-align:left}
 .pos{color:#4ade80} .neg{color:#f87171} .muted{color:#9aa4b2;font-size:12px}
-svg{width:100%;height:auto} .big{font-size:34px;color:#c9a227;font-weight:700}
+svg{width:100%;height:auto} .big{font-size:34px;color:#c9a227;font-weight:700;line-height:1.3}
+.unreal{font-size:20px;white-space:nowrap}
+p{line-height:1.7} .muted{line-height:1.6}
 a{color:#c9a227} img.logo{height:44px;vertical-align:middle}
 .header{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .xlink{display:inline-flex;align-items:center;gap:9px;background:#000;color:#fff;
@@ -29,6 +31,26 @@ border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
 .controls input[type=date]{background:#0e1528;color:#e8ecf3;border:1px solid #263354;
 border-radius:8px;padding:6px 8px;font-size:13px;color-scheme:dark}
 .controls .sep{width:1px;height:22px;background:#263354;margin:0 4px}
+@media (max-width:640px){
+body{padding:14px 12px}
+h1{font-size:21px;line-height:1.35}
+.sub{font-size:12px}
+.card{padding:14px;margin:12px 0;border-radius:10px}
+.big{font-size:26px}
+.unreal{display:block;font-size:18px;margin-top:2px}
+.grid{grid-template-columns:repeat(2,1fr);gap:8px}
+.kpi{padding:10px}
+.kpi b{font-size:17px}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:12px}
+th,td{padding:6px 7px;white-space:nowrap}
+.header{gap:10px}
+img.logo{height:34px}
+.xlink{padding:8px 12px;font-size:13px}
+.controls{gap:6px}
+.controls button{padding:7px 11px;font-size:12px}
+.controls input[type=date]{padding:7px 6px;font-size:12px;max-width:42%}
+.controls .sep{display:none}
+}
 </style></head><body><div class="wrap">
 <div class="header"><img class="logo" src="logo.png" alt="R Trading Research">
 <a class="xlink" href="https://x.com/miyama_shisan" target="_blank" rel="noopener"
@@ -41,7 +63,7 @@ aria-label="Xでフォロー">
 確定136トレード（Core/Runnerを1取引）／実際の取引記録を架空の100万円口座（1トレードリスク1%）で追跡／
 </p>
 <div class="card"><span class="muted">架空の100万円口座・確定残高（1R=残高の1%・決済順に複利）</span>
-<div class="big">¥1,234,433（23.4%） <span class="pos" style="font-size:20px">含み益 ¥49,286 (+4.0%)</span><div class="muted">評価額 ¥1,283,719（含み損益込み・2026-12-11 10:46 JST時点）</div></div>
+<div class="big">¥1,234,433（23.4%） <span class="unreal pos">含み益 ¥49,286 (+4.0%)</span><div class="muted">評価額 ¥1,283,719（含み損益込み・2026-12-11 10:46 JST時点）</div></div>
 <p class="muted">初期資金¥1,000,000／純損益 ¥234,433／
 最大DD 3.8%／累計 21.52R。
 エントリー時点の残高でリスク額を決める方式では ¥1,228,081（同時保有が重なるため差が出る）。</p>
@@ -97,14 +119,17 @@ function render() {
     cumR.toFixed(2) + 'R｜期首 ' + yen(startBal) + ' → 期末 ' + yen(endBal) +
     '｜期間損益 ' + (pnl >= 0 ? '+' : '') + yen(pnl) +
     '（' + (pnl / startBal * 100).toFixed(1) + '%）';
-  const W = 980, H = 300, L = 118, Rr = 20, T = 16, B = 34;
+  const cw = document.getElementById('balance-chart').clientWidth || 980;
+  const W = Math.max(320, Math.min(980, cw)), H = W < 560 ? 240 : 300,
+        L = W < 560 ? 84 : 118, Rr = 14, T = 16, B = 34,
+        FS = W < 560 ? 11 : 12;
   let lo = Math.min(...pts.map(p => p.bal)), hi = Math.max(...pts.map(p => p.bal));
   const pad = (hi - lo) * 0.08 || 10000; lo -= pad; hi += pad;
   const X = i => L + i * (W - L - Rr) / Math.max(pts.length - 1, 1);
   const Y = v => H - B - (v - lo) / (hi - lo) * (H - T - B);
   let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img">';
-  svg += '<text x="4" y="18" fill="#9aa4b2" font-size="12">' + yen(hi) + '</text>';
-  svg += '<text x="4" y="' + (H - 18) + '" fill="#9aa4b2" font-size="12">' + yen(lo) + '</text>';
+  svg += '<text x="4" y="18" fill="#9aa4b2" font-size="' + FS + '">' + yen(hi) + '</text>';
+  svg += '<text x="4" y="' + (H - 18) + '" fill="#9aa4b2" font-size="' + FS + '">' + yen(lo) + '</text>';
   if (lo < startBal && startBal < hi) {
     svg += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(startBal) +
       '" y2="' + Y(startBal) + '" stroke="#445" stroke-dasharray="4 4"/>';
@@ -117,8 +142,8 @@ function render() {
       '<title>' + p.d + ' ' + p.sym + ' ' + p.r.toFixed(2) + 'R 残高' + yen(p.bal) +
       '</title></circle>';
   });
-  svg += '<text x="' + L + '" y="' + (H - 6) + '" fill="#9aa4b2" font-size="12">' + start + '</text>';
-  svg += '<text x="' + (W - Rr - 76) + '" y="' + (H - 6) + '" fill="#9aa4b2" font-size="12">' + end + '</text>';
+  svg += '<text x="' + L + '" y="' + (H - 6) + '" fill="#9aa4b2" font-size="' + FS + '">' + start + '</text>';
+  svg += '<text x="' + (W - Rr - 72) + '" y="' + (H - 6) + '" fill="#9aa4b2" font-size="' + FS + '">' + end + '</text>';
   svg += '</svg>';
   document.getElementById('balance-chart').innerHTML = svg;
 }
@@ -158,6 +183,9 @@ document.getElementById('pend').addEventListener('change', () => {
   render();
 });
 render();
+let rsz; window.addEventListener('resize', () => {
+  clearTimeout(rsz); rsz = setTimeout(render, 150);
+});
 </script>
 </div>
 <div class="card"><h2>保有中</h2><table>
